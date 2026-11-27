@@ -555,8 +555,8 @@ void Control_Init(void)
            PARKING_RUNTIME_DEFAULT, PARKING_RING_ENABLE, PARKING_FINISH_ENABLE);
 #endif
     #if MOTOR_CLOSED_LOOP
-    Pid_Init(&g_motorL_pid, PID_INCREMENTAL);
-    Pid_Init(&g_motorR_pid, PID_INCREMENTAL);
+    Pid_Init(&g_motorL_pid, PID_POSITION);
+    Pid_Init(&g_motorR_pid, PID_POSITION);
     g_motor_base_speed=CONTROL_SPEED_DEFAULT;
     g_motor_fault = nullptr;
     g_left_stall_since_ms = g_right_stall_since_ms = 0;
@@ -1064,43 +1064,89 @@ static bool MotorOverspeedConfirmed(int feedback, float target, int output, uint
 static int ForwardWheelOutput(PidController &pid, float target, int feedback, int previous_pwm,
                               WheelMotionState &motion)
 {
-    pid.dt = g_motion_dt;
-    const float demand = Pid_CalcIncremental(&pid, target, (float)feedback);
+    const float dt = (g_motion_dt > 0.000001f) ? g_motion_dt : 0.005f;
+    pid.dt = dt;
     const uint64_t now_ms = g_motion_tick_ms;
-    const float good_speed=std::max(CONTROL_MOTOR_STALL_MIN_SPEED,
-                                    target*CONTROL_MOTOR_START_CONFIRM_RATIO);
-    const float low_speed=std::max(0.0f,target*CONTROL_MOTOR_START_LOW_RATIO);
+    const float actual = (float)feedback;
+    const float error = target - actual;
+    const float good_speed = std::max(CONTROL_MOTOR_STALL_MIN_SPEED,
+                                      target * CONTROL_MOTOR_START_CONFIRM_RATIO);
+    const float low_speed = std::max(0.0f, target * CONTROL_MOTOR_START_LOW_RATIO);
+
     if(motion.assist_active) {
-        if((float)feedback >= good_speed) {
+        // 一旦实际速度达到或超过目标，立刻退出起转补偿，防止超速时继续顶高PWM。
+        if(actual >= target) {
+            motion.assist_active = false;
+            motion.good_since_ms = 0;
+            motion.low_since_ms = 0;
+        } else if(actual >= good_speed) {
             if(motion.good_since_ms == 0) motion.good_since_ms = now_ms;
-            if(now_ms-motion.good_since_ms >= CONTROL_MOTOR_START_CONFIRM_MS) {
+            if(now_ms - motion.good_since_ms >= CONTROL_MOTOR_START_CONFIRM_MS) {
                 motion.assist_active = false;
                 motion.good_since_ms = 0;
                 motion.low_since_ms = 0;
             }
-        } else motion.good_since_ms = 0;
-    } else if((float)feedback <= low_speed) {
+        } else {
+            motion.good_since_ms = 0;
+        }
+    } else if(actual <= low_speed) {
         if(motion.low_since_ms == 0) motion.low_since_ms = now_ms;
-        if(now_ms-motion.low_since_ms >= CONTROL_MOTOR_START_RESTART_MS) {
+        if(now_ms - motion.low_since_ms >= CONTROL_MOTOR_START_RESTART_MS) {
             motion.assist_active = true;
             motion.good_since_ms = 0;
             motion.low_since_ms = 0;
         }
-    } else motion.low_since_ms = 0;
+    } else {
+        motion.low_since_ms = 0;
+    }
 
+    const float max_pwm = (pid.output_limit > 0.0f) ?
+        std::min(pid.output_limit, (float)MOTOR_MAX_VALUE) : (float)CONTROL_MOTOR_PWM_LIMIT;
     const float rise_rate = motion.assist_active ?
         CONTROL_MOTOR_START_PWM_RISE_PER_SECOND : CONTROL_MOTOR_PWM_RISE_PER_SECOND;
-    const float rise_limit = previous_pwm + rise_rate * g_motion_dt;
-    // 允许立刻减小动力。控制误差过零时最多滑行，不输出反向PWM。
-    float output = MotionClamp(demand, 0.0f, std::min((float)MOTOR_MAX_VALUE, rise_limit));
-    if(motion.assist_active) {
-        // 纯闭环从零开始时，低目标对应的PID输出可能低于电机死区，最终被防堵转保护停车。
-        // 速度未接近目标时持续补足起转PWM，避免“动一下又停”的断续蠕动。
-        output = std::max(output, std::min(CONTROL_MOTOR_START_PWM,
-                                           std::min((float)MOTOR_MAX_VALUE, rise_limit)));
+    const float rise_limit = previous_pwm + rise_rate * dt;
+    const float upper_bound = std::min(max_pwm, rise_limit);
+
+    // 位置式 PID + 条件积分抗饱和：斜坡限幅和起转补偿不再覆写 PID 内部累加器，避免破坏 P 项。
+    const bool first_tick = (pid.target == 0.0f && pid.actual == 0.0f && pid.last_error == 0.0f);
+    const float derivative = first_tick ? 0.0f : (error - pid.last_error) / dt;
+    const float p_term = pid.kp * error;
+    const float d_term = pid.kd * derivative;
+
+    float candidate_integral = pid.integral;
+    if(pid.ki > 1e-6f) {
+        candidate_integral += error * dt;
+        float integral_cap = CONTROL_MOTOR_INTEGRAL_PWM_LIMIT / pid.ki;
+        if(pid.integral_limit > 0.0f) {
+            integral_cap = std::min(integral_cap, pid.integral_limit);
+        }
+        candidate_integral = MotionClamp(candidate_integral, -integral_cap, integral_cap);
+    } else {
+        candidate_integral = 0.0f;
     }
+
+    const float raw_demand = p_term + pid.ki * candidate_integral + d_term;
+    const bool saturated_high = (raw_demand > upper_bound && error > 0.0f);
+    const bool saturated_low = (raw_demand < 0.0f && error < 0.0f);
+    if(!saturated_high && !saturated_low) {
+        pid.integral = candidate_integral;
+    }
+
+    const float demand = p_term + pid.ki * pid.integral + d_term;
+    // 允许立刻减小动力；误差过零时最多滑行，不输出反向PWM。
+    float output = MotionClamp(demand, 0.0f, upper_bound);
+    if(motion.assist_active && actual < good_speed && error > 0.0f) {
+        // 仅在轮子尚未达到起转确认速度且存在正误差时补足温和起转PWM。
+        output = std::max(output, std::min(CONTROL_MOTOR_START_PWM, upper_bound));
+    }
+
+    pid.prev_error = pid.last_error;
+    pid.last_error = error;
+    pid.target = target;
+    pid.actual = actual;
+    pid.error = error;
     pid.output = output;
-    return (int)pid.output;
+    return (int)std::lround(output);
 }
 
 static void StopForMotorFault(const char *fault, uint64_t now_ms)
@@ -1153,12 +1199,10 @@ void Control_MotorBySpeed(float target_speed, float servo_output)
         fault = "encoder_reverse_left";
     else if(MotorReverseConfirmed(g_right_feedback, g_right_pwm, now_ms, g_right_reverse_since_ms))
         fault = "encoder_reverse_right";
-    else if(!g_left_motion.assist_active &&
-            MotorOverspeedConfirmed(g_left_feedback, left_overspeed_reference, g_left_pwm, now_ms,
+    else if(MotorOverspeedConfirmed(g_left_feedback, left_overspeed_reference, g_left_pwm, now_ms,
                                     g_left_overspeed_since_ms))
         fault = "encoder_overspeed_left";
-    else if(!g_right_motion.assist_active &&
-            MotorOverspeedConfirmed(g_right_feedback, right_overspeed_reference, g_right_pwm, now_ms,
+    else if(MotorOverspeedConfirmed(g_right_feedback, right_overspeed_reference, g_right_pwm, now_ms,
                                      g_right_overspeed_since_ms))
         fault = "encoder_overspeed_right";
     if(fault) {

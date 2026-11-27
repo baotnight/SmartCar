@@ -29,12 +29,12 @@
 #define MOTOR_MIN_VALUE                 0
 #define MOTOR_LEFT_PWM_PIN              2
 #define MOTOR_RIGHT_PWM_PIN             1
-// 保留二轮现有闭环接线极性。台架确认实际转向后，只修改接反的一侧。
+// 与开环 Motor_SetPwm(pwmL, -pwmR) 保持一致的默认前进极性；台架确认若某侧反转则只翻转对应侧符号。
 #ifndef MOTOR_CLOSED_LOOP_LEFT_POLARITY
-#define MOTOR_CLOSED_LOOP_LEFT_POLARITY  (-1)
+#define MOTOR_CLOSED_LOOP_LEFT_POLARITY  1
 #endif
 #ifndef MOTOR_CLOSED_LOOP_RIGHT_POLARITY
-#define MOTOR_CLOSED_LOOP_RIGHT_POLARITY 1
+#define MOTOR_CLOSED_LOOP_RIGHT_POLARITY (-1)
 #endif
 
 /* encoder */
