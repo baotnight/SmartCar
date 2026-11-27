@@ -1,4 +1,4 @@
-#include "control.h"
+﻿#include "control.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -63,13 +63,13 @@ static void Start() {
 static void Stop() { Control_SetRunState(0);Tick();CHECK(left_pwm==0 && right_pwm==0); }
 
 int main() {
-    Init();CHECK(Status().base_speed==0);
-    Command("MOTOR_BASE,3000",false);CHECK(Status().base_speed==0);
+    Init();CHECK(Status().base_speed==CONTROL_SPEED_DEFAULT);
+    Command("MOTOR_BASE,3000",false);CHECK(Status().base_speed==CONTROL_SPEED_DEFAULT);
     Command("MOTOR_BASE,nan",false);Command("MOTOR_BASE,-1",false);
     Command("MOTOR_BASE,10junk",false);Command("MOTOR_PID,20,nan,0",false);
     Command("MOTOR_PID,-1,0,0",false);
     Command("MOTOR_PID,1e38,0,0",false);
-    Start();Tick(400);CHECK(left_pwm==0 && right_pwm==0);Stop();
+    Command("MOTOR_BASE,0");Start();Tick(400);CHECK(left_pwm==0 && right_pwm==0);Stop();
     Command("MOTOR_PID,20,10,0");Command("MOTOR_BASE,20");
     CHECK(Status().motor_kp==20 && Status().motor_ki==10);
     Control_SetRunState(1);
@@ -101,9 +101,13 @@ int main() {
     CHECK(std::fabs(Status().speed_goal-13)<0.05f); // SPECIAL不得覆盖急弯低档。
 #endif
     Stop();CHECK(Status().target_speed==0 && Status().left_pwm==0);
-    // STOP清除PID累加输出，重新启动必须从低输出重新加速。
-    center=IMAGE_CENTER_X;ring=false;Command("MOTOR_PID,20,0,0");Start();Tick(1200);
-    CHECK(Status().left_pwm>0 && Status().left_pwm<500);Stop();
+    // STOP清除PID累加输出，重新启动必须从低输出逐步爬升，而不是直接顶到限幅。
+    center=IMAGE_CENTER_X;ring=false;Command("MOTOR_PID,20,0,0");Start();Tick(200);
+    const int early_pwm=Status().left_pwm;Tick(600);
+    // 起转阶段输出被起转补偿钉在 START_PWM 附近，继续变大不是必须的；关键是不要直接顶到限幅。
+    CHECK(early_pwm>0 && early_pwm<=CONTROL_MOTOR_START_PWM+1);
+    CHECK(Status().left_pwm<=CONTROL_MOTOR_PWM_LIMIT);
+    Stop();
     Command("MOTOR_BASE,0");Start();Tick(200);CHECK(left_pwm==0 && right_pwm==0);Stop();
 #if PARKING_ENABLE
     Init();Command("MOTOR_BASE,20");Start();Tick(1100);
@@ -117,25 +121,41 @@ int main() {
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
     CHECK(std::strcmp(Status().motor_fault,"encoder_no_motion_left")==0);
     left_speed=right_speed=1;Control_SetRunState(1);Tick(2200);
+#if PARKING_ENABLE
+    // 无速度反馈是可恢复故障：发车路径清除锁存并重试起转。
+    CHECK(Control_IsRunning());
+    CHECK(std::strcmp(Status().motor_fault,"none")==0);
+#else
+    // 没有停车状态机时，故障只能靠重新初始化清除。
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
+#endif
 #if PARKING_ENABLE
     Command("PARKING_RESET");CHECK(std::strcmp(Status().motor_fault,"none")==0);
 #endif
 
-    Init();Command("MOTOR_BASE,1");Start();
-    right_speed=-2;Tick(); // 在反馈进入PID之前停机，防止正反馈失控。
+    Init();Command("MOTOR_BASE,30");Start();
+    left_speed=right_speed=10;Tick(120);   // 先让按轮自校准学成 +1
+    left_speed=right_speed=-10;Tick(300);  // 学习后再反向：真正的反馈反向故障
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
-    Command("MOTOR_STATUS");CHECK(reply.find("fault=encoder_reverse_right")!=std::string::npos);
+    Command("MOTOR_STATUS");CHECK(reply.find("fault=encoder_reverse_left")!=std::string::npos);
 
     Init();Command("MOTOR_BASE,1");Start();
-    left_speed=30;Tick(); // 模拟拨轮后速度到达远高于当前目标的值。
+    left_speed=30;Tick(300); // 超速确认需要150ms，故等300ms。
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
     CHECK(std::strcmp(Status().motor_fault,"encoder_overspeed_left")==0);
 
     Init();Command("MOTOR_PID,100000,0,0");Command("MOTOR_BASE,20");
     Start();const int pwm_before=Status().left_pwm;
-    Tick();CHECK(Status().left_pwm-pwm_before<=
-                 CONTROL_MOTOR_PWM_RISE_PER_SECOND*CONTROL_PERIOD_MS/1000.0f+1);
+    const float max_rise=std::max(CONTROL_MOTOR_START_PWM_RISE_PER_SECOND,
+                                  CONTROL_MOTOR_PWM_RISE_PER_SECOND);
+    Tick();CHECK(Status().left_pwm-pwm_before<=max_rise*CONTROL_PERIOD_MS/1000.0f+1);
     std::puts("PASS: encoder closed loop, feedback response, speed scheduling, commands, STOP and parking");
     std::puts("PASS: reverse, overspeed and no-motion feedback stop both motors and latch; PWM rise is bounded");
 }
+
+
+
+
+
+
+

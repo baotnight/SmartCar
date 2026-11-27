@@ -1,4 +1,4 @@
-#include "control.h"
+﻿#include "control.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -8,6 +8,13 @@
 #include <cmath>
 #include <algorithm>
 #include <cerrno>
+#if ENCODER_LOG_ENABLE
+#include <chrono>
+#include <condition_variable>
+#include <string>
+#include <thread>
+#include <vector>
+#endif
 #if CONTROL_LANE_PREVIEW_ENABLE
 #include "image.h"
 #endif
@@ -52,6 +59,13 @@ static const char *g_motor_fault = nullptr;
 static uint64_t g_left_stall_since_ms = 0, g_right_stall_since_ms = 0;
 static uint64_t g_left_reverse_since_ms = 0, g_right_reverse_since_ms = 0;
 static uint64_t g_left_overspeed_since_ms = 0, g_right_overspeed_since_ms = 0;
+#if CONTROL_MOTOR_SIGN_AUTOCAL
+// 反馈符号自校准（按轮独立）：0=未标定，±1=已标定。
+// 两轮镜像/单侧接反/整体接反都能各自纠正，不要求两轮同号。
+static int g_left_feedback_sign = 0, g_right_feedback_sign = 0;
+static unsigned g_left_sign_votes = 0, g_right_sign_votes = 0;
+static int g_left_sign_dir = 0, g_right_sign_dir = 0;
+#endif
 struct WheelMotionState {
     bool assist_active = true;
     uint64_t good_since_ms = 0, low_since_ms = 0;
@@ -355,16 +369,12 @@ static void Control_UpdateParkingLaunch(uint64_t now_ms)
        g_parking.State() == PARKING_IDLE) {
 #if MOTOR_CLOSED_LOOP
         if(g_motor_fault) {
-            // 无速度反馈是可恢复故障：电机已经停稳后再次发车会重试起转。
-            // 反向/超速仍锁存，必须检查接线并显式复位。
-            if(strncmp(g_motor_fault, "encoder_no_motion_", 18) == 0) {
-                g_parking.Report(now_ms, "fault_cleared", "retry_no_motion");
-                g_motor_fault = nullptr;
-                ResetSpeedOutput();
-            } else {
-                g_parking.Report(now_ms, "launch_blocked", g_motor_fault);
-                return;
-            }
+            // 故障触发时已经立即停机（保护逻辑不变），这里只解除"锁存"：
+            // 允许停稳后重新发车重试，避免一次接线抖动或编码器方向问题把整场卡死。
+            // 上一次的故障名通过 fault_cleared 事件上报，便于定位。
+            g_parking.Report(now_ms, "fault_cleared", g_motor_fault);
+            g_motor_fault = nullptr;
+            ResetSpeedOutput();
         }
 #endif
 #if ROUND2_MODEL_ENABLE
@@ -510,6 +520,132 @@ float Pid_CalcIncremental(PidController *pid, float target, float actual)
     return pid->output;
 }
 
+/* ---------------- 5ms 编码器采样记录（开环标定 / 闭环校验） ----------------
+ * 控制线程只把一行 CSV 拷进环形缓冲；独立线程每 50ms 落盘并批量上传，
+ * 5ms 周期内不做磁盘/网络 I/O。 */
+#if ENCODER_LOG_ENABLE
+#if !ENCODER_ENABLE
+#error "ENCODER_LOG_ENABLE requires ENCODER_ENABLE=1"
+#endif
+namespace {
+constexpr int kEncoderLogSlots = 1024;    // 约 5s 缓冲
+constexpr int kEncoderLogLineSize = 128;
+char g_encoder_log_ring[kEncoderLogSlots][kEncoderLogLineSize];
+int g_encoder_log_head = 0;
+int g_encoder_log_size = 0;
+std::mutex g_encoder_log_mutex;
+std::condition_variable g_encoder_log_cv;
+std::atomic<bool> g_encoder_log_stop{false};
+std::thread g_encoder_log_thread;
+unsigned long long g_encoder_log_seq = 0;
+
+const char *EncoderLog_RoadName(ControlRoadMode mode)
+{
+    switch(mode) {
+    case CONTROL_ROAD_ACQUIRE:  return "ACQUIRE";
+    case CONTROL_ROAD_STRAIGHT: return "STRAIGHT";
+    case CONTROL_ROAD_CURVE:    return "CURVE";
+    case CONTROL_ROAD_SHARP:    return "SHARP";
+    case CONTROL_ROAD_SPECIAL:  return "SPECIAL";
+    case CONTROL_ROAD_STOP:     return "STOP";
+    }
+    return "UNKNOWN";
+}
+
+void EncoderLog_FlushLoop()
+{
+    FILE *file = NULL;
+#if ENCODER_LOG_TO_FILE
+    file = std::fopen(ENCODER_LOG_PATH, "w");
+    if(file) {
+        std::fprintf(file, "seq,ts_ms,run,road,speed_l,speed_r,raw_l,raw_r,"
+                           "pwm_l,pwm_r,ref,servo,fault\n");
+        std::fflush(file);
+        std::printf("[EncLog] writing %s\n", ENCODER_LOG_PATH);
+    } else {
+        std::fprintf(stderr, "[EncLog] cannot open %s\n", ENCODER_LOG_PATH);
+    }
+#endif
+    std::vector<std::string> batch;
+    while(!g_encoder_log_stop.load()) {
+        {
+            std::unique_lock<std::mutex> lock(g_encoder_log_mutex);
+            g_encoder_log_cv.wait_for(lock, std::chrono::milliseconds(50), [] {
+                return g_encoder_log_size > 0 || g_encoder_log_stop.load();
+            });
+            while(g_encoder_log_size > 0) {
+                batch.emplace_back(g_encoder_log_ring[g_encoder_log_head]);
+                g_encoder_log_head = (g_encoder_log_head + 1) % kEncoderLogSlots;
+                --g_encoder_log_size;
+            }
+        }
+        if(batch.empty()) continue;
+#if ENCODER_LOG_TO_FILE
+        if(file) {
+            for(const auto &line : batch) std::fputs(line.c_str(), file);
+            std::fflush(file);
+        }
+#endif
+#if ENCODER_LOG_UPLINK_ENABLE
+        std::string joined;
+        for(const auto &line : batch) {
+            if(!joined.empty()) joined += '\n';
+            joined += line;
+        }
+        VehicleComm_SendText(joined.c_str());
+#endif
+        batch.clear();
+    }
+#if ENCODER_LOG_TO_FILE
+    if(file) std::fclose(file);
+#endif
+}
+
+void EncoderLog_Start()
+{
+    if(g_encoder_log_thread.joinable()) return;
+    g_encoder_log_stop.store(false);
+    g_encoder_log_thread = std::thread(EncoderLog_FlushLoop);
+    g_encoder_log_thread.detach();   // 进程退出时不阻塞（std::exit 不会 join）
+}
+
+void EncoderLog_Push(const char *line)
+{
+    std::lock_guard<std::mutex> lock(g_encoder_log_mutex);
+    if(g_encoder_log_size >= kEncoderLogSlots) {   // 缓冲满时丢最旧样本
+        g_encoder_log_head = (g_encoder_log_head + 1) % kEncoderLogSlots;
+        --g_encoder_log_size;
+    }
+    const int slot = (g_encoder_log_head + g_encoder_log_size) % kEncoderLogSlots;
+    std::snprintf(g_encoder_log_ring[slot], kEncoderLogLineSize, "%s", line);
+    ++g_encoder_log_size;
+    g_encoder_log_cv.notify_one();
+}
+
+void EncoderLog_Tick(uint64_t now_ms)
+{
+    static unsigned divider = 0;
+    if(++divider < ENCODER_LOG_PERIOD) return;
+    divider = 0;
+#if MOTOR_CLOSED_LOOP
+    const float ref = g_applied_speed;
+    const char *fault = g_motor_fault ? g_motor_fault : "none";
+#else
+    const float ref = (float)g_motor_base_pwm.load();
+    const char *fault = "none";
+#endif
+    char line[kEncoderLogLineSize];
+    const int n = std::snprintf(line, sizeof(line),
+        "ENC,%llu,%llu,%d,%s,%d,%d,%.3f,%.3f,%d,%d,%.1f,%d,%s\n",
+        g_encoder_log_seq++, (unsigned long long)now_ms, g_running.load(),
+        EncoderLog_RoadName(g_road_mode), g_left_feedback, g_right_feedback,
+        Encoder_GetLeftRaw(), Encoder_GetRightRaw(),
+        g_left_pwm, g_right_pwm, (double)ref, (int)g_servo_pid.output, fault);
+    if(n > 0 && (size_t)n < sizeof(line)) EncoderLog_Push(line);
+}
+} // namespace
+#endif
+
 /**
  * @brief 初始化控制模块。
  */
@@ -562,6 +698,11 @@ void Control_Init(void)
     g_left_stall_since_ms = g_right_stall_since_ms = 0;
     g_left_reverse_since_ms = g_right_reverse_since_ms = 0;
     g_left_overspeed_since_ms = g_right_overspeed_since_ms = 0;
+#if CONTROL_MOTOR_SIGN_AUTOCAL
+    g_left_feedback_sign = g_right_feedback_sign = 0;
+    g_left_sign_votes = g_right_sign_votes = 0;
+    g_left_sign_dir = g_right_sign_dir = 0;
+#endif
     g_left_motion = WheelMotionState{};
     g_right_motion = WheelMotionState{};
     g_ramped_speed=g_speed_goal=g_applied_speed=g_left_target=g_right_target=0;
@@ -578,6 +719,9 @@ void Control_Init(void)
     // g_motor_base_pwm = 2000;
     #endif
     Control_PublishDrive(Parking_MonotonicMs());
+#if ENCODER_LOG_ENABLE
+    EncoderLog_Start();
+#endif
 }
 
 #if !PARKING_ENABLE
@@ -693,6 +837,9 @@ void Control_Update5ms(void)
         ResetSpeedOutput();
 #endif
         Control_PublishDrive(now_ms);
+#if ENCODER_LOG_ENABLE
+        EncoderLog_Tick(now_ms);   // 停车/未发车也记录，便于看零点噪声
+#endif
         return;
     }
     // 控制电机
@@ -725,6 +872,9 @@ void Control_Update5ms(void)
     Control_MotorByPwm((int)g_last_motor_pwm, g_servo_pid.output);
     #endif
     Control_PublishDrive(now_ms);
+#if ENCODER_LOG_ENABLE
+    EncoderLog_Tick(now_ms);
+#endif
 }
 
 /**
@@ -1021,6 +1171,27 @@ void Control_MotorByPwm(int base_pwm, float servo_output)
 }
 
 #if MOTOR_CLOSED_LOOP
+#if CONTROL_MOTOR_SIGN_AUTOCAL
+/**
+ * @brief 单轮反馈符号：有输出、有转速、连续 N 拍同号就认定“正输出对应正反馈”的符号。
+ */
+static void Control_UpdateWheelSign(const char *name, int feedback, int pwm,
+                                    int &sign, unsigned &votes, int &dir)
+{
+    if(sign != 0) return;
+    if(std::abs(feedback) < CONTROL_MOTOR_SIGN_MIN_SPEED ||
+       std::abs(pwm) < CONTROL_MOTOR_REVERSE_MIN_PWM) {
+        votes = 0;
+        return;
+    }
+    const int current = feedback > 0 ? 1 : -1;
+    if(current != dir) { dir = current; votes = 0; }
+    if(++votes < CONTROL_MOTOR_SIGN_VOTE_TICKS) return;
+    sign = current;
+    printf("[Motor] %s feedback sign = %+d (raw %+d)\n", name, current, feedback);
+}
+#endif
+
 static bool MotorOverspeed(int measured, float target)
 {
     const float limit = std::max(target + CONTROL_MOTOR_OVERSPEED_MARGIN,
@@ -1042,7 +1213,8 @@ static bool MotorStalled(int feedback, float target, int output, uint64_t now_ms
 
 static bool MotorReverseConfirmed(int feedback, int output, uint64_t now_ms, uint64_t &since_ms)
 {
-    if(feedback >= 0 || output < CONTROL_MOTOR_REVERSE_MIN_PWM) {
+    // 只有明确反向（超过量化噪声）才判故障；±1~2 是编码器量化噪声，不能当反向。
+    if(feedback > -(int)CONTROL_MOTOR_STALL_MIN_SPEED || output < CONTROL_MOTOR_REVERSE_MIN_PWM) {
         since_ms = 0;
         return false;
     }
@@ -1112,6 +1284,12 @@ static int ForwardWheelOutput(PidController &pid, float target, int feedback, in
     const float derivative = first_tick ? 0.0f : (error - pid.last_error) / dt;
     const float p_term = pid.kp * error;
     const float d_term = pid.kd * derivative;
+    // 前馈：只要在驱动（target>0）就先抵消PWM死区和静摩擦，否则纯PID的稳态PWM会落在死区以下，
+    // 表现为"有目标速度但轮子不转"。前馈不参与积分限幅，PID只负责速度微调。
+    const float feedforward = (target > 0.0f)
+        ? std::min((float)CONTROL_MOTOR_PWM_LIMIT,
+                   CONTROL_MOTOR_FF_BASE_PWM + CONTROL_MOTOR_FF_PWM_PER_SPEED * target)
+        : 0.0f;
 
     float candidate_integral = pid.integral;
     if(pid.ki > 1e-6f) {
@@ -1125,14 +1303,14 @@ static int ForwardWheelOutput(PidController &pid, float target, int feedback, in
         candidate_integral = 0.0f;
     }
 
-    const float raw_demand = p_term + pid.ki * candidate_integral + d_term;
+    const float raw_demand = feedforward + p_term + pid.ki * candidate_integral + d_term;
     const bool saturated_high = (raw_demand > upper_bound && error > 0.0f);
     const bool saturated_low = (raw_demand < 0.0f && error < 0.0f);
     if(!saturated_high && !saturated_low) {
         pid.integral = candidate_integral;
     }
 
-    const float demand = p_term + pid.ki * pid.integral + d_term;
+    const float demand = feedforward + p_term + pid.ki * pid.integral + d_term;
     // 允许立刻减小动力；误差过零时最多滑行，不输出反向PWM。
     float output = MotionClamp(demand, 0.0f, upper_bound);
     if(motion.assist_active && actual < good_speed && error > 0.0f) {
@@ -1181,6 +1359,18 @@ void Control_MotorBySpeed(float target_speed, float servo_output)
         ResetSpeedOutput();
         return;
     }
+#if CONTROL_MOTOR_SIGN_AUTOCAL
+    // 按轮学习反馈符号：单侧接反也能各自纠正，之后所有判断与 PID 都用“前进为正”的反馈。
+    Control_UpdateWheelSign("left", g_left_feedback, g_left_pwm,
+                            g_left_feedback_sign, g_left_sign_votes, g_left_sign_dir);
+    Control_UpdateWheelSign("right", g_right_feedback, g_right_pwm,
+                            g_right_feedback_sign, g_right_sign_votes, g_right_sign_dir);
+    const int feedback_left = g_left_feedback_sign ? g_left_feedback * g_left_feedback_sign : g_left_feedback;
+    const int feedback_right = g_right_feedback_sign ? g_right_feedback * g_right_feedback_sign : g_right_feedback;
+#else
+    const int feedback_left = g_left_feedback;
+    const int feedback_right = g_right_feedback;
+#endif
     const float diff=MotionClamp(g_motor_diff_k.load()*std::fabs(servo_output)/10000.0f,0.0f,0.30f);
     // 保留原差速方向；浮点目标避免低速时整数截断使差速完全消失。
     g_left_target=target_speed*(servo_output<0 ? 1-diff : 1+diff);
@@ -1195,14 +1385,14 @@ void Control_MotorBySpeed(float target_speed, float servo_output)
     const float right_overspeed_reference=std::max(g_right_target,
         steady_speed*(servo_output<0 ? 1+diff : 1-diff));
     const char *fault = nullptr;
-    if(MotorReverseConfirmed(g_left_feedback, g_left_pwm, now_ms, g_left_reverse_since_ms))
+    if(MotorReverseConfirmed(feedback_left, g_left_pwm, now_ms, g_left_reverse_since_ms))
         fault = "encoder_reverse_left";
-    else if(MotorReverseConfirmed(g_right_feedback, g_right_pwm, now_ms, g_right_reverse_since_ms))
+    else if(MotorReverseConfirmed(feedback_right, g_right_pwm, now_ms, g_right_reverse_since_ms))
         fault = "encoder_reverse_right";
-    else if(MotorOverspeedConfirmed(g_left_feedback, left_overspeed_reference, g_left_pwm, now_ms,
+    else if(MotorOverspeedConfirmed(feedback_left, left_overspeed_reference, g_left_pwm, now_ms,
                                     g_left_overspeed_since_ms))
         fault = "encoder_overspeed_left";
-    else if(MotorOverspeedConfirmed(g_right_feedback, right_overspeed_reference, g_right_pwm, now_ms,
+    else if(MotorOverspeedConfirmed(feedback_right, right_overspeed_reference, g_right_pwm, now_ms,
                                      g_right_overspeed_since_ms))
         fault = "encoder_overspeed_right";
     if(fault) {
@@ -1210,13 +1400,13 @@ void Control_MotorBySpeed(float target_speed, float servo_output)
         return;
     }
 
-    const int left_pwm = ForwardWheelOutput(g_motorL_pid, g_left_target, g_left_feedback, g_left_pwm,
+    const int left_pwm = ForwardWheelOutput(g_motorL_pid, g_left_target, feedback_left, g_left_pwm,
                                             g_left_motion);
-    const int right_pwm = ForwardWheelOutput(g_motorR_pid, g_right_target, g_right_feedback, g_right_pwm,
+    const int right_pwm = ForwardWheelOutput(g_motorR_pid, g_right_target, feedback_right, g_right_pwm,
                                              g_right_motion);
-    const bool left_stalled = MotorStalled(g_left_feedback, g_left_target, left_pwm, now_ms,
+    const bool left_stalled = MotorStalled(feedback_left, g_left_target, left_pwm, now_ms,
                                            g_left_stall_since_ms);
-    const bool right_stalled = MotorStalled(g_right_feedback, g_right_target, right_pwm, now_ms,
+    const bool right_stalled = MotorStalled(feedback_right, g_right_target, right_pwm, now_ms,
                                             g_right_stall_since_ms);
     if(left_stalled || right_stalled) {
         StopForMotorFault(left_stalled ? "encoder_no_motion_left" : "encoder_no_motion_right", now_ms);
@@ -1341,3 +1531,8 @@ int Control_HandleCommand(const ProtocolCommand *command)
 
     return 0;
 }
+
+
+
+
+

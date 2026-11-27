@@ -239,9 +239,22 @@ CMakeFiles/project.dir/app/src/control.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/project.dir/app/src/control.cpp.s"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/smartcar/校内赛图像控制代码-new/app/src/control.cpp -o CMakeFiles/project.dir/app/src/control.cpp.s
 
+CMakeFiles/project.dir/app/src/crossing.cpp.o: CMakeFiles/project.dir/flags.make
+CMakeFiles/project.dir/app/src/crossing.cpp.o: ../app/src/crossing.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/project.dir/app/src/crossing.cpp.o"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/crossing.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/crossing.cpp
+
+CMakeFiles/project.dir/app/src/crossing.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/project.dir/app/src/crossing.cpp.i"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/smartcar/校内赛图像控制代码-new/app/src/crossing.cpp > CMakeFiles/project.dir/app/src/crossing.cpp.i
+
+CMakeFiles/project.dir/app/src/crossing.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/project.dir/app/src/crossing.cpp.s"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/smartcar/校内赛图像控制代码-new/app/src/crossing.cpp -o CMakeFiles/project.dir/app/src/crossing.cpp.s
+
 CMakeFiles/project.dir/app/src/image.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/app/src/image.cpp.o: ../app/src/image.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/project.dir/app/src/image.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/project.dir/app/src/image.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/image.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/image.cpp
 
 CMakeFiles/project.dir/app/src/image.cpp.i: cmake_force
@@ -254,7 +267,7 @@ CMakeFiles/project.dir/app/src/image.cpp.s: cmake_force
 
 CMakeFiles/project.dir/app/src/init.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/app/src/init.cpp.o: ../app/src/init.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/project.dir/app/src/init.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/project.dir/app/src/init.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/init.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/init.cpp
 
 CMakeFiles/project.dir/app/src/init.cpp.i: cmake_force
@@ -267,7 +280,7 @@ CMakeFiles/project.dir/app/src/init.cpp.s: cmake_force
 
 CMakeFiles/project.dir/app/src/main.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/app/src/main.cpp.o: ../app/src/main.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/project.dir/app/src/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/project.dir/app/src/main.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/main.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/main.cpp
 
 CMakeFiles/project.dir/app/src/main.cpp.i: cmake_force
@@ -278,9 +291,48 @@ CMakeFiles/project.dir/app/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/project.dir/app/src/main.cpp.s"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/smartcar/校内赛图像控制代码-new/app/src/main.cpp -o CMakeFiles/project.dir/app/src/main.cpp.s
 
+CMakeFiles/project.dir/app/src/model.cpp.o: CMakeFiles/project.dir/flags.make
+CMakeFiles/project.dir/app/src/model.cpp.o: ../app/src/model.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/project.dir/app/src/model.cpp.o"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/model.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/model.cpp
+
+CMakeFiles/project.dir/app/src/model.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/project.dir/app/src/model.cpp.i"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/smartcar/校内赛图像控制代码-new/app/src/model.cpp > CMakeFiles/project.dir/app/src/model.cpp.i
+
+CMakeFiles/project.dir/app/src/model.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/project.dir/app/src/model.cpp.s"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/smartcar/校内赛图像控制代码-new/app/src/model.cpp -o CMakeFiles/project.dir/app/src/model.cpp.s
+
+CMakeFiles/project.dir/app/src/obstacle.cpp.o: CMakeFiles/project.dir/flags.make
+CMakeFiles/project.dir/app/src/obstacle.cpp.o: ../app/src/obstacle.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/project.dir/app/src/obstacle.cpp.o"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/obstacle.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/obstacle.cpp
+
+CMakeFiles/project.dir/app/src/obstacle.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/project.dir/app/src/obstacle.cpp.i"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/smartcar/校内赛图像控制代码-new/app/src/obstacle.cpp > CMakeFiles/project.dir/app/src/obstacle.cpp.i
+
+CMakeFiles/project.dir/app/src/obstacle.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/project.dir/app/src/obstacle.cpp.s"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/smartcar/校内赛图像控制代码-new/app/src/obstacle.cpp -o CMakeFiles/project.dir/app/src/obstacle.cpp.s
+
+CMakeFiles/project.dir/app/src/parking.cpp.o: CMakeFiles/project.dir/flags.make
+CMakeFiles/project.dir/app/src/parking.cpp.o: ../app/src/parking.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/project.dir/app/src/parking.cpp.o"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/app/src/parking.cpp.o -c /home/smartcar/校内赛图像控制代码-new/app/src/parking.cpp
+
+CMakeFiles/project.dir/app/src/parking.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/project.dir/app/src/parking.cpp.i"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/smartcar/校内赛图像控制代码-new/app/src/parking.cpp > CMakeFiles/project.dir/app/src/parking.cpp.i
+
+CMakeFiles/project.dir/app/src/parking.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/project.dir/app/src/parking.cpp.s"
+	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/smartcar/校内赛图像控制代码-new/app/src/parking.cpp -o CMakeFiles/project.dir/app/src/parking.cpp.s
+
 CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o: ../ZF/zf_common/zf_common_fifo.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_common/zf_common_fifo.cpp
 
 CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.i: cmake_force
@@ -293,7 +345,7 @@ CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o: ../ZF/zf_common/zf_common_font.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_common/zf_common_font.cpp
 
 CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.i: cmake_force
@@ -306,7 +358,7 @@ CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o: ../ZF/zf_common/zf_common_function.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_common/zf_common_function.cpp
 
 CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.i: cmake_force
@@ -319,7 +371,7 @@ CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.o: ../ZF/zf_components/seekfree_assistant.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_components/seekfree_assistant.cpp
 
 CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.i: cmake_force
@@ -332,7 +384,7 @@ CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.o: ../ZF/zf_components/seekfree_assistant_interface.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_components/seekfree_assistant_interface.cpp
 
 CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.i: cmake_force
@@ -345,7 +397,7 @@ CMakeFiles/project.dir/ZF/zf_components/seekfree_assistant_interface.cpp.s: cmak
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.o: ../ZF/zf_device/zf_device_imu660ra.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_device/zf_device_imu660ra.cpp
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.i: cmake_force
@@ -358,7 +410,7 @@ CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660ra.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.o: ../ZF/zf_device/zf_device_imu660rb.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_device/zf_device_imu660rb.cpp
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.i: cmake_force
@@ -371,7 +423,7 @@ CMakeFiles/project.dir/ZF/zf_device/zf_device_imu660rb.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.o: ../ZF/zf_device/zf_device_imu963ra.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_device/zf_device_imu963ra.cpp
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.i: cmake_force
@@ -384,7 +436,7 @@ CMakeFiles/project.dir/ZF/zf_device/zf_device_imu963ra.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.o: ../ZF/zf_device/zf_device_imu_core.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_device/zf_device_imu_core.cpp
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.i: cmake_force
@@ -397,7 +449,7 @@ CMakeFiles/project.dir/ZF/zf_device/zf_device_imu_core.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.o: ../ZF/zf_device/zf_device_ips200_fb.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_device/zf_device_ips200_fb.cpp
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.i: cmake_force
@@ -410,7 +462,7 @@ CMakeFiles/project.dir/ZF/zf_device/zf_device_ips200_fb.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.o: ../ZF/zf_device/zf_device_uvc.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building CXX object CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_device/zf_device_uvc.cpp
 
 CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.i: cmake_force
@@ -423,7 +475,7 @@ CMakeFiles/project.dir/ZF/zf_device/zf_device_uvc.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.o: ../ZF/zf_driver/zf_driver_adc.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_adc.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.i: cmake_force
@@ -436,7 +488,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_adc.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.o: ../ZF/zf_driver/zf_driver_delay.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_delay.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.i: cmake_force
@@ -449,7 +501,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_delay.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.o: ../ZF/zf_driver/zf_driver_encoder.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_encoder.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.i: cmake_force
@@ -462,7 +514,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_encoder.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.o: ../ZF/zf_driver/zf_driver_file.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_file.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.i: cmake_force
@@ -475,7 +527,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_file.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.o: ../ZF/zf_driver/zf_driver_gpio.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_37) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_gpio.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.i: cmake_force
@@ -488,7 +540,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_gpio.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.o: ../ZF/zf_driver/zf_driver_pit.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_pit.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.i: cmake_force
@@ -501,7 +553,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pit.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.o: ../ZF/zf_driver/zf_driver_pwm.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_pwm.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.i: cmake_force
@@ -514,7 +566,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_pwm.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.o: ../ZF/zf_driver/zf_driver_tcp_client.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_40) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_tcp_client.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.i: cmake_force
@@ -527,7 +579,7 @@ CMakeFiles/project.dir/ZF/zf_driver/zf_driver_tcp_client.cpp.s: cmake_force
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_udp.cpp.o: CMakeFiles/project.dir/flags.make
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_udp.cpp.o: ../ZF/zf_driver/zf_driver_udp.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_37) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_udp.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_41) "Building CXX object CMakeFiles/project.dir/ZF/zf_driver/zf_driver_udp.cpp.o"
 	/opt/loongson-gnu-toolchain-8.3-x86_64-loongarch64-linux-gnu-rc1.3-1//bin/loongarch64-linux-gnu-g++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/project.dir/ZF/zf_driver/zf_driver_udp.cpp.o -c /home/smartcar/校内赛图像控制代码-new/ZF/zf_driver/zf_driver_udp.cpp
 
 CMakeFiles/project.dir/ZF/zf_driver/zf_driver_udp.cpp.i: cmake_force
@@ -554,9 +606,13 @@ project_OBJECTS = \
 "CMakeFiles/project.dir/driver/src/vehicle_comm.cpp.o" \
 "CMakeFiles/project.dir/driver/src/voltage_driver.cpp.o" \
 "CMakeFiles/project.dir/app/src/control.cpp.o" \
+"CMakeFiles/project.dir/app/src/crossing.cpp.o" \
 "CMakeFiles/project.dir/app/src/image.cpp.o" \
 "CMakeFiles/project.dir/app/src/init.cpp.o" \
 "CMakeFiles/project.dir/app/src/main.cpp.o" \
+"CMakeFiles/project.dir/app/src/model.cpp.o" \
+"CMakeFiles/project.dir/app/src/obstacle.cpp.o" \
+"CMakeFiles/project.dir/app/src/parking.cpp.o" \
 "CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o" \
 "CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o" \
 "CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o" \
@@ -595,9 +651,13 @@ project: CMakeFiles/project.dir/driver/src/servo_driver.cpp.o
 project: CMakeFiles/project.dir/driver/src/vehicle_comm.cpp.o
 project: CMakeFiles/project.dir/driver/src/voltage_driver.cpp.o
 project: CMakeFiles/project.dir/app/src/control.cpp.o
+project: CMakeFiles/project.dir/app/src/crossing.cpp.o
 project: CMakeFiles/project.dir/app/src/image.cpp.o
 project: CMakeFiles/project.dir/app/src/init.cpp.o
 project: CMakeFiles/project.dir/app/src/main.cpp.o
+project: CMakeFiles/project.dir/app/src/model.cpp.o
+project: CMakeFiles/project.dir/app/src/obstacle.cpp.o
+project: CMakeFiles/project.dir/app/src/parking.cpp.o
 project: CMakeFiles/project.dir/ZF/zf_common/zf_common_fifo.cpp.o
 project: CMakeFiles/project.dir/ZF/zf_common/zf_common_font.cpp.o
 project: CMakeFiles/project.dir/ZF/zf_common/zf_common_function.cpp.o
@@ -625,7 +685,7 @@ project: /opt/opencv_loongxin/lib/libopencv_imgcodecs.so.4.12.0
 project: /opt/opencv_loongxin/lib/libopencv_imgproc.so.4.12.0
 project: /opt/opencv_loongxin/lib/libopencv_core.so.4.12.0
 project: CMakeFiles/project.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Linking CXX executable project"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_42) "Linking CXX executable project"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/project.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

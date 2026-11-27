@@ -4,6 +4,11 @@ const http = require('http');
 const path = require('path');
 const { ParkingRecorder, eventLabel } = require('./parking_recorder');
 const parkingLogRoot = path.resolve(process.env.PARKING_LOG_DIR || path.join(__dirname, 'parking_logs'));
+// 5ms 编码器采样：车端把 `ENC,seq,ts_ms,...` 按 50ms 批量发上来，这里只落盘，不转发给网页。
+const encoderLogRoot = path.resolve(process.env.ENCODER_LOG_DIR || path.join(__dirname, 'encoder_logs'));
+let encoderLogStream = null;
+let encoderLogCount = 0;
+let encoderLogLastReport = 0;
 const carPort = Number(process.env.CAR_PORT ?? 3000);
 const browserPort = Number(process.env.BROWSER_PORT ?? 3001);
 const httpPort = Number(process.env.HTTP_PORT ?? 8080);
@@ -26,6 +31,35 @@ console.log('Image storage default: off');
 function ensureDirectoryExists(dirPath) {
     if (!fs.existsSync(dirPath)) {
         fs.mkdirSync(dirPath, { recursive: true });
+    }
+}
+
+function encoderLogOpen() {
+    if (encoderLogStream) return encoderLogStream;
+    ensureDirectoryExists(encoderLogRoot);
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const file = path.join(encoderLogRoot, `enc_${stamp}.csv`);
+    encoderLogStream = fs.createWriteStream(file, { flags: 'a' });
+    encoderLogStream.write('seq,ts_ms,run,road,speed_l,speed_r,raw_l,raw_r,pwm_l,pwm_r,ref,servo,fault\n');
+    console.log(`encoder log: ${file}`);
+    return encoderLogStream;
+}
+
+function handleEncoderLog(text) {
+    const stream = encoderLogOpen();
+    let lines = 0;
+    for (const line of text.split('\n')) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('ENC,')) {
+            stream.write(trimmed.slice(4) + '\n');
+            ++lines;
+        }
+    }
+    encoderLogCount += lines;
+    const now = Date.now();
+    if (now - encoderLogLastReport >= 1000) {
+        encoderLogLastReport = now;
+        console.log(`[ENC] ${encoderLogCount} samples, ${lines} in last batch`);
     }
 }
 
@@ -144,6 +178,11 @@ wssReceive.on('connection', (ws) => {
             });
         } else {
             const text = message.toString('utf8');
+            if (text.startsWith('ENC,')) {
+                // 5ms 编码器采样批次：写 encoder_logs/*.csv，不广播，避免刷爆网页日志。
+                handleEncoderLog(text);
+                return;
+            }
             if (text.startsWith('PARKING_EVENT;')) {
                 const params = parseMetaText(text);
                 params.label = eventLabel(params);

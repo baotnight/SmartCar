@@ -1,4 +1,4 @@
-# 二轮站赛：视觉、控制与模型识别
+﻿# 二轮站赛：视觉、控制与模型识别
 
 本目录是当前工作工程。一轮目录不再修改。修改依据为`二轮站赛/新增官方文件等`中的二轮细则、规则v2.0、模型训练手册和官方model接口。按用户补充，本次重点为视觉与控制；蜂鸣器只输出类别对应响声次数，未新增蜂鸣器硬件驱动。
 
@@ -23,6 +23,20 @@
 - `driver/inc/board_config.h`：比赛、模型、编码器静止确认、避障开关与阈值。
 - `图传上位机-new/web.html`：比赛模式只读运动按钮、图片就绪状态和两次模型结果。原停车事件留图继续生效。
 - `模型训练`：数据准备、训练、导出、模型文件、指标和协议兼容的赛前练习发图工具。
+- `tools/analyze_encoder_log.py`：分析 5ms 编码器采样 CSV，输出方向、死区、时间常数和闭环参数建议。
+
+## 开环采集模式（本轮先用它采数据）
+
+`校内赛图像控制代码-new/driver/inc/board_config.h` 当前默认
+`ENCODER_ENABLE=1 / MOTOR_CLOSED_LOOP=1 / ENCODER_LOG_ENABLE=ENCODER_ENABLE`：
+电机走原开环 `Control_MotorByPwm`，编码器每 5ms 采一次，并把 PWM、目标、速度一起记录。
+
+- 车端：运行目录下 `enc_log.csv`，可用 `scp` 取回；
+- 上位机：`图传上位机-new/encoder_logs/enc_<时间>.csv`（`run.js` 只落盘，不转发网页，避免刷屏）；
+- 分析：`python tools/analyze_encoder_log.py <csv 或目录>`；
+- 完整采集步骤与闭环校核清单见 `docs/5.md`。
+
+闭环默认已打开；再采开环数据时把 `MOTOR_CLOSED_LOOP` 显式改 0。正式比赛前可把 `ENCODER_LOG_ENABLE` 改 0 关闭采样日志。
 
 ## 赛前部署
 
@@ -101,7 +115,7 @@ MOTOR_STATUS
 
 调试编码器时先架空车轮、断开电机电源，保留板卡和编码器供电。在停止状态分别向前拨左右轮，上位机对应轮的读数应为正，停轮应回到0。手拨向前却显示负数时，检查接线或调整对应的 `ENCODER_LEFT_SPEED_SCALE` / `ENCODER_RIGHT_SPEED_SCALE` 符号。实际电机带动轮子向后转时，检查对应的 `MOTOR_CLOSED_LOOP_LEFT_POLARITY` / `MOTOR_CLOSED_LOOP_RIGHT_POLARITY`。
 
-`MOTOR_BASE,1` 使用整数编码器单位，接近反馈量化下限。闭环现在限制PWM上升速度和反向输出。检测到反向反馈、明显超速，或任一轮持续输出2秒仍为零反馈时，两轮归零并锁定故障。板端打印 `[Motor] fault=...`，上位机在“电机保护”中显示故障侧与原因。排查后用实体复位键或重启清除故障，调试模式也可用 `PARKING_RESET`。
+`MOTOR_BASE` 使用整数编码器单位（实测可持续区约 25~40，低于约 1100 PWM 基本不转）。闭环按实测对象做前馈：`FF = CONTROL_MOTOR_FF_BASE_PWM + CONTROL_MOTOR_FF_PWM_PER_SPEED × 目标`，起转阶段另加不低于 `CONTROL_MOTOR_START_PWM` 的补偿。首次发车会用连续 3 拍反馈**自动标定反馈符号**，换线/接反不会变成正反馈（单侧接反仍报 `encoder_reverse_*` 停机）。检测到反向、明显超速或 2 秒无反馈时两轮立即归零并打印 `[Motor] fault=...`；故障不再永久锁存，停稳后再次发车会自动清除并重试。
 
 避障基于160×97算法图像中的连通域和白色通道，不是车宽与地面距离标定。黑块贴边、阴影连接背景、曝光变化可能影响检测。需要用实际障碍录像验证余量、提前量及转向速度；无通道的保护停止并不等于完成绕行。
 
@@ -121,3 +135,5 @@ python tests/run_parking_tests.py
 python tests/run_round2_tests.py
 node --test tests/parking_test.js
 ```
+
+

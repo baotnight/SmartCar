@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(prefix="car-round2-") as temporary:
     run(flags+competition+[root/"app/src/parking.cpp",root/"tests/round2_parking_test.cpp","-o",out/"parking.exe"])
     run([out/"parking.exe"])
     run(flags+competition+["-DParking_MonotonicMs=Parking_RealMonotonicMs","-c",root/"app/src/parking.cpp","-o",out/"parking.o"])
-    run(flags+competition+["-DCONTROL_LANE_PREVIEW_ENABLE=0",root/"app/src/control.cpp",root/"driver/src/protocol.cpp",
+    run(flags+competition+["-DCONTROL_LANE_PREVIEW_ENABLE=0","-DENCODER_LOG_ENABLE=0",root/"app/src/control.cpp",root/"driver/src/protocol.cpp",
                root/"tests/round2_control_test.cpp",out/"parking.o","-o",out/"control.exe"])
     run([out/"control.exe"])
     vision=["-DIMAGE_ALGORITHM_ONLY=1","-DPARKING_ENABLE=0","-DROUND2_MODEL_ENABLE=0"]

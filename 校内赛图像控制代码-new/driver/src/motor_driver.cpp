@@ -63,14 +63,17 @@ static unsigned int motor_pwm_to_duty(int pwm)
 
 /**
  * @brief 设置左右电机 PWM。
- * @param left_pwm 左电机 PWM，范围 -10000~10000。
- * @param right_pwm 右电机 PWM，范围 -10000~10000。
+ * @param left_pwm 左电机 PWM，范围 -10000~10000；正值 = 车身前进方向。
+ * @param right_pwm 右电机 PWM，范围 -10000~10000；正值 = 车身前进方向。
  * @retval 无。
  */
 void Motor_SetPwm(int left_pwm, int right_pwm)
 {
-    const int left_error = PwmController_SetDutyCycle(&g_motor_left, motor_pwm_to_duty(left_pwm));
-    const int right_error = PwmController_SetDutyCycle(&g_motor_right, motor_pwm_to_duty(right_pwm));
+    // 实车接线：若按“正PWM=前进”直接输出，整车实际后退，故在驱动层统一取反一次。
+    // 开环 Control_MotorByPwm 与闭环 Motor_SetPwm(POLARITY*...) 共用这一处约定，
+    // 以后要换电机线或改接法，只改这里（或改回正号），不要分散到控制层。
+    const int left_error = PwmController_SetDutyCycle(&g_motor_left, motor_pwm_to_duty(-left_pwm));
+    const int right_error = PwmController_SetDutyCycle(&g_motor_right, motor_pwm_to_duty(-right_pwm));
     if(left_error != 0 || right_error != 0) {
         if(!g_pwm_write_error_reported) {
             fprintf(stderr,

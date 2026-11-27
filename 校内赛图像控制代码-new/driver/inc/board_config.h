@@ -1,4 +1,4 @@
-#ifndef DRIVER_BOARD_CONFIG_H
+﻿#ifndef DRIVER_BOARD_CONFIG_H
 #define DRIVER_BOARD_CONFIG_H
 
 /* camera */
@@ -43,7 +43,14 @@
 #define ENCODER_ENABLE                  1
 #endif
 #ifndef MOTOR_CLOSED_LOOP
-#define MOTOR_CLOSED_LOOP               ENCODER_ENABLE
+// 开环采集阶段已结束（数据见 docs/5.md 第 9/10 节），有编码器时默认闭环；
+// 没有编码器自动退回开环（否则会触发 control.cpp 的 #error 保护）。
+// 需要再采开环数据时显式改 0（或编译时 -DMOTOR_CLOSED_LOOP=0）。
+#if ENCODER_ENABLE
+#define MOTOR_CLOSED_LOOP               1
+#else
+#define MOTOR_CLOSED_LOOP               0
+#endif
 #endif
 #define ENCODER_LEFT_PWM_PIN            0
 #define ENCODER_LEFT_DIR_GPIO_PIN       62
@@ -51,9 +58,34 @@
 #define ENCODER_RIGHT_DIR_GPIO_PIN      61
 #define ENCODER_PPR                     100
 // 保留原速度接口的换算：反馈单位为编码器轴转/秒乘以此倍率，尚非m/s。
-// 二轮实车确认：向前左轮原始读数为正，右轮原始读数为负。
-#define ENCODER_LEFT_SPEED_SCALE        (2.0)
-#define ENCODER_RIGHT_SPEED_SCALE       (-2.0)
+// 实车日志（encoder_logs，2026-11-27）确认：两轮编码器镜像安装，向前走时
+// **raw_l < 0、raw_r > 0**（两路符号必然相反）。故 scale 必须一负一正：
+// 左 −2、右 +2，才能做到“向前 = 两侧 feedback 都为正”。
+// 两个 scale 取同号会让一侧变成正反馈（闭环会直接把那侧顶到 PWM 上限）。
+#define ENCODER_LEFT_SPEED_SCALE        (-2.0)
+#define ENCODER_RIGHT_SPEED_SCALE       (2.0)
+// 上电首拍/寄存器异常时 full 可能给出极小值，raw 会冲到上百（实测 666）。
+// 正常行驶 |raw| 约 20~40，这里限到 60，既保留有效数据又避免闭环被单拍尖峰打崩。
+#define ENCODER_MAX_ABS_RAW             60.0
+
+/* 编码器采样记录（开环标定 / 闭环校验用）。
+ * 打开后每 CONTROL_PERIOD_MS × ENCODER_LOG_PERIOD 记录一行 CSV：
+ *   ENC,seq,ts_ms,run,road,speed_l,speed_r,raw_l,raw_r,pwm_l,pwm_r,ref,servo,fault
+ * 采样只写入控制线程内的环形缓冲，再由独立线程每 50ms 落盘并批量上传，
+ * 5ms 周期内不做磁盘/网络 I/O。 */
+#ifndef ENCODER_LOG_ENABLE
+#define ENCODER_LOG_ENABLE              ENCODER_ENABLE   /* 有编码器才默认开采样 */
+#endif
+#ifndef ENCODER_LOG_PERIOD
+#define ENCODER_LOG_PERIOD              1     // 1=每5ms一条，2=每10ms一条
+#endif
+#ifndef ENCODER_LOG_TO_FILE
+#define ENCODER_LOG_TO_FILE             1     // 车端写 ENCODER_LOG_PATH（可用 scp 取回）
+#endif
+#ifndef ENCODER_LOG_UPLINK_ENABLE
+#define ENCODER_LOG_UPLINK_ENABLE       1     // 批量发给上位机，run.js 落盘到 encoder_logs/
+#endif
+#define ENCODER_LOG_PATH                "enc_log.csv"
 
 #define PWM_BASE_ADDR                   0x1611B000u
 #define PWM_OFFSET                      0x10u
@@ -180,3 +212,5 @@
 #endif
 
 #endif /* DRIVER_BOARD_CONFIG_H */
+
+

@@ -97,14 +97,57 @@ CMakeFiles/project.dir/app/src/control.cpp.o
  ../ZF/zf_common/zf_common_typedef.h
  ../ZF/zf_driver/zf_driver_gpio.h
  ../app/inc/control.h
+ ../app/inc/crossing.h
+ ../app/inc/image.h
+ ../app/inc/obstacle.h
+ ../app/inc/parking.h
  ../driver/inc/board_config.h
  ../driver/inc/encoder_driver.h
  ../driver/inc/motor_driver.h
  ../driver/inc/protocol.h
  ../driver/inc/servo_driver.h
+ ../driver/inc/vehicle_comm.h
  /home/smartcar/校内赛图像控制代码-new/app/src/control.cpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/base.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/bufferpool.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/check.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cv_cpu_dispatch.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cv_cpu_helper.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvdef.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvstd.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvstd.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvstd_wrapper.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/fast_math.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/hal/interface.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/hal/msa_macros.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/mat.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/mat.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/matx.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/matx.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/neon_utils.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/operations.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/optim.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/ovx.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/persistence.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/saturate.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/traits.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/types.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utility.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/instrumentation.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/tls.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/version.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/vsx_utils.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/opencv_modules.hpp
+CMakeFiles/project.dir/app/src/crossing.cpp.o
+ ../app/inc/crossing.h
+ ../driver/inc/board_config.h
+ /home/smartcar/校内赛图像控制代码-new/app/src/crossing.cpp
 CMakeFiles/project.dir/app/src/image.cpp.o
+ ../app/inc/crossing.h
  ../app/inc/image.h
+ ../app/inc/obstacle.h
+ ../app/inc/parking.h
  ../driver/inc/board_config.h
  ../driver/inc/camera_driver.h
  /home/smartcar/校内赛图像控制代码-new/app/src/image.cpp
@@ -143,8 +186,12 @@ CMakeFiles/project.dir/app/src/image.cpp.o
  /opt/opencv_loongxin/include/opencv4/opencv2/opencv_modules.hpp
 CMakeFiles/project.dir/app/src/init.cpp.o
  ../app/inc/control.h
+ ../app/inc/crossing.h
  ../app/inc/image.h
  ../app/inc/init.h
+ ../app/inc/model.h
+ ../app/inc/obstacle.h
+ ../app/inc/parking.h
  ../driver/inc/board_config.h
  ../driver/inc/encoder_driver.h
  ../driver/inc/motor_driver.h
@@ -225,8 +272,12 @@ CMakeFiles/project.dir/app/src/main.cpp.o
  ../ZF/zf_driver/zf_driver_tcp_client.h
  ../ZF/zf_driver/zf_driver_udp.h
  ../app/inc/control.h
+ ../app/inc/crossing.h
  ../app/inc/image.h
  ../app/inc/init.h
+ ../app/inc/model.h
+ ../app/inc/obstacle.h
+ ../app/inc/parking.h
  ../driver/inc/board_config.h
  ../driver/inc/lq_ncnn.h
  ../driver/inc/motor_driver.h
@@ -506,6 +557,309 @@ CMakeFiles/project.dir/app/src/main.cpp.o
  /opt/opencv_loongxin/include/opencv4/opencv2/video/background_segm.hpp
  /opt/opencv_loongxin/include/opencv4/opencv2/video/tracking.hpp
  /opt/opencv_loongxin/include/opencv4/opencv2/videoio.hpp
+CMakeFiles/project.dir/app/src/model.cpp.o
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/allocator.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/blob.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/command.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/cpu.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/gpu.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/layer.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/mat.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/modelbin.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/ncnn_export.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/net.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/option.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/paramdict.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/pipeline.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/platform.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/simplemath.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/simplestl.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/simplevk.h
+ ../ZF/zf_components/lqncnn/ncnn_install/include/ncnn/vulkan_header_fix.h
+ ../app/inc/model.h
+ ../driver/inc/board_config.h
+ ../driver/inc/lq_ncnn.h
+ /home/smartcar/boost/boost/assert.hpp
+ /home/smartcar/boost/boost/assert/source_location.hpp
+ /home/smartcar/boost/boost/config.hpp
+ /home/smartcar/boost/boost/config/compiler/borland.hpp
+ /home/smartcar/boost/boost/config/compiler/clang.hpp
+ /home/smartcar/boost/boost/config/compiler/codegear.hpp
+ /home/smartcar/boost/boost/config/compiler/comeau.hpp
+ /home/smartcar/boost/boost/config/compiler/common_edg.hpp
+ /home/smartcar/boost/boost/config/compiler/compaq_cxx.hpp
+ /home/smartcar/boost/boost/config/compiler/cray.hpp
+ /home/smartcar/boost/boost/config/compiler/digitalmars.hpp
+ /home/smartcar/boost/boost/config/compiler/gcc.hpp
+ /home/smartcar/boost/boost/config/compiler/gcc_xml.hpp
+ /home/smartcar/boost/boost/config/compiler/greenhills.hpp
+ /home/smartcar/boost/boost/config/compiler/hp_acc.hpp
+ /home/smartcar/boost/boost/config/compiler/intel.hpp
+ /home/smartcar/boost/boost/config/compiler/kai.hpp
+ /home/smartcar/boost/boost/config/compiler/metrowerks.hpp
+ /home/smartcar/boost/boost/config/compiler/mpw.hpp
+ /home/smartcar/boost/boost/config/compiler/nvcc.hpp
+ /home/smartcar/boost/boost/config/compiler/pathscale.hpp
+ /home/smartcar/boost/boost/config/compiler/pgi.hpp
+ /home/smartcar/boost/boost/config/compiler/sgi_mipspro.hpp
+ /home/smartcar/boost/boost/config/compiler/sunpro_cc.hpp
+ /home/smartcar/boost/boost/config/compiler/vacpp.hpp
+ /home/smartcar/boost/boost/config/compiler/visualc.hpp
+ /home/smartcar/boost/boost/config/compiler/xlcpp.hpp
+ /home/smartcar/boost/boost/config/compiler/xlcpp_zos.hpp
+ /home/smartcar/boost/boost/config/detail/cxx_composite.hpp
+ /home/smartcar/boost/boost/config/detail/posix_features.hpp
+ /home/smartcar/boost/boost/config/detail/select_compiler_config.hpp
+ /home/smartcar/boost/boost/config/detail/select_platform_config.hpp
+ /home/smartcar/boost/boost/config/detail/select_stdlib_config.hpp
+ /home/smartcar/boost/boost/config/detail/suffix.hpp
+ /home/smartcar/boost/boost/config/helper_macros.hpp
+ /home/smartcar/boost/boost/config/no_tr1/cmath.hpp
+ /home/smartcar/boost/boost/config/no_tr1/utility.hpp
+ /home/smartcar/boost/boost/config/platform/aix.hpp
+ /home/smartcar/boost/boost/config/platform/amigaos.hpp
+ /home/smartcar/boost/boost/config/platform/beos.hpp
+ /home/smartcar/boost/boost/config/platform/bsd.hpp
+ /home/smartcar/boost/boost/config/platform/cray.hpp
+ /home/smartcar/boost/boost/config/platform/cygwin.hpp
+ /home/smartcar/boost/boost/config/platform/hpux.hpp
+ /home/smartcar/boost/boost/config/platform/irix.hpp
+ /home/smartcar/boost/boost/config/platform/linux.hpp
+ /home/smartcar/boost/boost/config/platform/macos.hpp
+ /home/smartcar/boost/boost/config/platform/qnxnto.hpp
+ /home/smartcar/boost/boost/config/platform/solaris.hpp
+ /home/smartcar/boost/boost/config/platform/symbian.hpp
+ /home/smartcar/boost/boost/config/platform/vms.hpp
+ /home/smartcar/boost/boost/config/platform/vxworks.hpp
+ /home/smartcar/boost/boost/config/platform/win32.hpp
+ /home/smartcar/boost/boost/config/platform/zos.hpp
+ /home/smartcar/boost/boost/config/pragma_message.hpp
+ /home/smartcar/boost/boost/config/stdlib/dinkumware.hpp
+ /home/smartcar/boost/boost/config/stdlib/libcomo.hpp
+ /home/smartcar/boost/boost/config/stdlib/libcpp.hpp
+ /home/smartcar/boost/boost/config/stdlib/libstdcpp3.hpp
+ /home/smartcar/boost/boost/config/stdlib/modena.hpp
+ /home/smartcar/boost/boost/config/stdlib/msl.hpp
+ /home/smartcar/boost/boost/config/stdlib/roguewave.hpp
+ /home/smartcar/boost/boost/config/stdlib/sgi.hpp
+ /home/smartcar/boost/boost/config/stdlib/stlport.hpp
+ /home/smartcar/boost/boost/config/stdlib/vacpp.hpp
+ /home/smartcar/boost/boost/config/stdlib/xlcpp_zos.hpp
+ /home/smartcar/boost/boost/config/user.hpp
+ /home/smartcar/boost/boost/config/workaround.hpp
+ /home/smartcar/boost/boost/container_hash/detail/float_functions.hpp
+ /home/smartcar/boost/boost/container_hash/detail/hash_float.hpp
+ /home/smartcar/boost/boost/container_hash/detail/limits.hpp
+ /home/smartcar/boost/boost/container_hash/extensions.hpp
+ /home/smartcar/boost/boost/container_hash/hash.hpp
+ /home/smartcar/boost/boost/container_hash/hash_fwd.hpp
+ /home/smartcar/boost/boost/core/addressof.hpp
+ /home/smartcar/boost/boost/core/allocator_access.hpp
+ /home/smartcar/boost/boost/core/enable_if.hpp
+ /home/smartcar/boost/boost/core/no_exceptions_support.hpp
+ /home/smartcar/boost/boost/core/pointer_traits.hpp
+ /home/smartcar/boost/boost/cstdint.hpp
+ /home/smartcar/boost/boost/current_function.hpp
+ /home/smartcar/boost/boost/detail/container_fwd.hpp
+ /home/smartcar/boost/boost/detail/workaround.hpp
+ /home/smartcar/boost/boost/dynamic_bitset.hpp
+ /home/smartcar/boost/boost/dynamic_bitset/config.hpp
+ /home/smartcar/boost/boost/dynamic_bitset/detail/dynamic_bitset.hpp
+ /home/smartcar/boost/boost/dynamic_bitset/detail/lowest_bit.hpp
+ /home/smartcar/boost/boost/dynamic_bitset/dynamic_bitset.hpp
+ /home/smartcar/boost/boost/dynamic_bitset_fwd.hpp
+ /home/smartcar/boost/boost/exception/exception.hpp
+ /home/smartcar/boost/boost/functional/hash/hash.hpp
+ /home/smartcar/boost/boost/integer/integer_log2.hpp
+ /home/smartcar/boost/boost/integer/static_log2.hpp
+ /home/smartcar/boost/boost/integer_fwd.hpp
+ /home/smartcar/boost/boost/limits.hpp
+ /home/smartcar/boost/boost/move/algo/move.hpp
+ /home/smartcar/boost/boost/move/algorithm.hpp
+ /home/smartcar/boost/boost/move/core.hpp
+ /home/smartcar/boost/boost/move/detail/config_begin.hpp
+ /home/smartcar/boost/boost/move/detail/config_end.hpp
+ /home/smartcar/boost/boost/move/detail/iterator_to_raw_pointer.hpp
+ /home/smartcar/boost/boost/move/detail/iterator_traits.hpp
+ /home/smartcar/boost/boost/move/detail/meta_utils.hpp
+ /home/smartcar/boost/boost/move/detail/meta_utils_core.hpp
+ /home/smartcar/boost/boost/move/detail/pointer_element.hpp
+ /home/smartcar/boost/boost/move/detail/std_ns_begin.hpp
+ /home/smartcar/boost/boost/move/detail/std_ns_end.hpp
+ /home/smartcar/boost/boost/move/detail/to_raw_pointer.hpp
+ /home/smartcar/boost/boost/move/detail/type_traits.hpp
+ /home/smartcar/boost/boost/move/detail/workaround.hpp
+ /home/smartcar/boost/boost/move/iterator.hpp
+ /home/smartcar/boost/boost/move/move.hpp
+ /home/smartcar/boost/boost/move/traits.hpp
+ /home/smartcar/boost/boost/move/utility.hpp
+ /home/smartcar/boost/boost/move/utility_core.hpp
+ /home/smartcar/boost/boost/static_assert.hpp
+ /home/smartcar/boost/boost/throw_exception.hpp
+ /home/smartcar/boost/boost/type_traits/add_lvalue_reference.hpp
+ /home/smartcar/boost/boost/type_traits/add_reference.hpp
+ /home/smartcar/boost/boost/type_traits/add_rvalue_reference.hpp
+ /home/smartcar/boost/boost/type_traits/declval.hpp
+ /home/smartcar/boost/boost/type_traits/detail/config.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_function_cxx_03.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_function_cxx_11.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_function_msvc10_fix.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_function_ptr_helper.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_function_ptr_tester.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_mem_fun_pointer_impl.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_mem_fun_pointer_tester.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_member_function_pointer_cxx_03.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_member_function_pointer_cxx_11.hpp
+ /home/smartcar/boost/boost/type_traits/detail/is_rvalue_reference_msvc10_fix.hpp
+ /home/smartcar/boost/boost/type_traits/detail/yes_no_type.hpp
+ /home/smartcar/boost/boost/type_traits/integral_constant.hpp
+ /home/smartcar/boost/boost/type_traits/intrinsics.hpp
+ /home/smartcar/boost/boost/type_traits/is_abstract.hpp
+ /home/smartcar/boost/boost/type_traits/is_arithmetic.hpp
+ /home/smartcar/boost/boost/type_traits/is_array.hpp
+ /home/smartcar/boost/boost/type_traits/is_class.hpp
+ /home/smartcar/boost/boost/type_traits/is_complete.hpp
+ /home/smartcar/boost/boost/type_traits/is_convertible.hpp
+ /home/smartcar/boost/boost/type_traits/is_enum.hpp
+ /home/smartcar/boost/boost/type_traits/is_floating_point.hpp
+ /home/smartcar/boost/boost/type_traits/is_function.hpp
+ /home/smartcar/boost/boost/type_traits/is_integral.hpp
+ /home/smartcar/boost/boost/type_traits/is_lvalue_reference.hpp
+ /home/smartcar/boost/boost/type_traits/is_member_function_pointer.hpp
+ /home/smartcar/boost/boost/type_traits/is_member_pointer.hpp
+ /home/smartcar/boost/boost/type_traits/is_pointer.hpp
+ /home/smartcar/boost/boost/type_traits/is_polymorphic.hpp
+ /home/smartcar/boost/boost/type_traits/is_reference.hpp
+ /home/smartcar/boost/boost/type_traits/is_rvalue_reference.hpp
+ /home/smartcar/boost/boost/type_traits/is_same.hpp
+ /home/smartcar/boost/boost/type_traits/is_scalar.hpp
+ /home/smartcar/boost/boost/type_traits/is_union.hpp
+ /home/smartcar/boost/boost/type_traits/is_void.hpp
+ /home/smartcar/boost/boost/type_traits/is_volatile.hpp
+ /home/smartcar/boost/boost/type_traits/remove_cv.hpp
+ /home/smartcar/boost/boost/type_traits/remove_reference.hpp
+ /home/smartcar/boost/boost/version.hpp
+ /home/smartcar/校内赛图像控制代码-new/app/src/model.cpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/calib3d.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/affine.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/async.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/base.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/bufferpool.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/check.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cuda.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cuda.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cuda_types.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cv_cpu_dispatch.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cv_cpu_helper.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvdef.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvstd.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvstd.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/cvstd_wrapper.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/fast_math.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/hal/interface.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/hal/msa_macros.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/mat.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/mat.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/matx.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/matx.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/neon_utils.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/operations.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/optim.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/ovx.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/persistence.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/saturate.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/traits.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/types.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utility.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/instrumentation.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/logger.defines.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/logger.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/logtag.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/utils/tls.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/version.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/core/vsx_utils.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn/dict.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn/dnn.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn/dnn.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn/layer.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn/utils/inference_engine.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/dnn/version.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/features2d.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/all_indices.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/any.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/autotuned_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/composite_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/config.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/defines.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/dist.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/dynamic_bitset.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/flann_base.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/general.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/ground_truth.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/heap.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/hierarchical_clustering_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/index_testing.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/kdtree_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/kdtree_single_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/kmeans_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/linear_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/logger.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/lsh_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/lsh_table.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/matrix.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/miniflann.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/nn_index.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/params.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/random.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/result_set.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/sampling.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/saving.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/flann/timer.h
+ /opt/opencv_loongxin/include/opencv4/opencv2/highgui.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/imgcodecs.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/imgproc.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/imgproc/segmentation.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/ml.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/ml/ml.inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/aruco_board.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/aruco_detector.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/aruco_dictionary.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/barcode.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/charuco_detector.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/face.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/objdetect/graphical_code_detector.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/opencv.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/opencv_modules.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/photo.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/blenders.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/camera.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/exposure_compensate.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/matchers.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/motion_estimators.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/seam_finders.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/util.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/util_inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/warpers.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/detail/warpers_inl.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/stitching/warpers.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/video.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/video/background_segm.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/video/tracking.hpp
+ /opt/opencv_loongxin/include/opencv4/opencv2/videoio.hpp
+CMakeFiles/project.dir/app/src/obstacle.cpp.o
+ ../app/inc/obstacle.h
+ ../driver/inc/board_config.h
+ /home/smartcar/校内赛图像控制代码-new/app/src/obstacle.cpp
+CMakeFiles/project.dir/app/src/parking.cpp.o
+ ../app/inc/parking.h
+ ../driver/inc/board_config.h
+ /home/smartcar/校内赛图像控制代码-new/app/src/parking.cpp
 CMakeFiles/project.dir/driver/src/camera_driver.cpp.o
  ../driver/inc/board_config.h
  ../driver/inc/camera_driver.h

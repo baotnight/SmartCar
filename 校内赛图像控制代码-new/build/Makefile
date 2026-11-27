@@ -690,6 +690,33 @@ app/src/control.cpp.s:
 	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/control.cpp.s
 .PHONY : app/src/control.cpp.s
 
+app/src/crossing.o: app/src/crossing.cpp.o
+
+.PHONY : app/src/crossing.o
+
+# target to build an object file
+app/src/crossing.cpp.o:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/crossing.cpp.o
+.PHONY : app/src/crossing.cpp.o
+
+app/src/crossing.i: app/src/crossing.cpp.i
+
+.PHONY : app/src/crossing.i
+
+# target to preprocess a source file
+app/src/crossing.cpp.i:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/crossing.cpp.i
+.PHONY : app/src/crossing.cpp.i
+
+app/src/crossing.s: app/src/crossing.cpp.s
+
+.PHONY : app/src/crossing.s
+
+# target to generate assembly for a file
+app/src/crossing.cpp.s:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/crossing.cpp.s
+.PHONY : app/src/crossing.cpp.s
+
 app/src/image.o: app/src/image.cpp.o
 
 .PHONY : app/src/image.o
@@ -770,6 +797,87 @@ app/src/main.s: app/src/main.cpp.s
 app/src/main.cpp.s:
 	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/main.cpp.s
 .PHONY : app/src/main.cpp.s
+
+app/src/model.o: app/src/model.cpp.o
+
+.PHONY : app/src/model.o
+
+# target to build an object file
+app/src/model.cpp.o:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/model.cpp.o
+.PHONY : app/src/model.cpp.o
+
+app/src/model.i: app/src/model.cpp.i
+
+.PHONY : app/src/model.i
+
+# target to preprocess a source file
+app/src/model.cpp.i:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/model.cpp.i
+.PHONY : app/src/model.cpp.i
+
+app/src/model.s: app/src/model.cpp.s
+
+.PHONY : app/src/model.s
+
+# target to generate assembly for a file
+app/src/model.cpp.s:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/model.cpp.s
+.PHONY : app/src/model.cpp.s
+
+app/src/obstacle.o: app/src/obstacle.cpp.o
+
+.PHONY : app/src/obstacle.o
+
+# target to build an object file
+app/src/obstacle.cpp.o:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/obstacle.cpp.o
+.PHONY : app/src/obstacle.cpp.o
+
+app/src/obstacle.i: app/src/obstacle.cpp.i
+
+.PHONY : app/src/obstacle.i
+
+# target to preprocess a source file
+app/src/obstacle.cpp.i:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/obstacle.cpp.i
+.PHONY : app/src/obstacle.cpp.i
+
+app/src/obstacle.s: app/src/obstacle.cpp.s
+
+.PHONY : app/src/obstacle.s
+
+# target to generate assembly for a file
+app/src/obstacle.cpp.s:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/obstacle.cpp.s
+.PHONY : app/src/obstacle.cpp.s
+
+app/src/parking.o: app/src/parking.cpp.o
+
+.PHONY : app/src/parking.o
+
+# target to build an object file
+app/src/parking.cpp.o:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/parking.cpp.o
+.PHONY : app/src/parking.cpp.o
+
+app/src/parking.i: app/src/parking.cpp.i
+
+.PHONY : app/src/parking.i
+
+# target to preprocess a source file
+app/src/parking.cpp.i:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/parking.cpp.i
+.PHONY : app/src/parking.cpp.i
+
+app/src/parking.s: app/src/parking.cpp.s
+
+.PHONY : app/src/parking.s
+
+# target to generate assembly for a file
+app/src/parking.cpp.s:
+	$(MAKE) -f CMakeFiles/project.dir/build.make CMakeFiles/project.dir/app/src/parking.cpp.s
+.PHONY : app/src/parking.cpp.s
 
 driver/src/camera_driver.o: driver/src/camera_driver.cpp.o
 
@@ -1194,6 +1302,9 @@ help:
 	@echo "... app/src/control.o"
 	@echo "... app/src/control.i"
 	@echo "... app/src/control.s"
+	@echo "... app/src/crossing.o"
+	@echo "... app/src/crossing.i"
+	@echo "... app/src/crossing.s"
 	@echo "... app/src/image.o"
 	@echo "... app/src/image.i"
 	@echo "... app/src/image.s"
@@ -1203,6 +1314,15 @@ help:
 	@echo "... app/src/main.o"
 	@echo "... app/src/main.i"
 	@echo "... app/src/main.s"
+	@echo "... app/src/model.o"
+	@echo "... app/src/model.i"
+	@echo "... app/src/model.s"
+	@echo "... app/src/obstacle.o"
+	@echo "... app/src/obstacle.i"
+	@echo "... app/src/obstacle.s"
+	@echo "... app/src/parking.o"
+	@echo "... app/src/parking.i"
+	@echo "... app/src/parking.s"
 	@echo "... driver/src/camera_driver.o"
 	@echo "... driver/src/camera_driver.i"
 	@echo "... driver/src/camera_driver.s"

@@ -36,7 +36,8 @@ with tempfile.TemporaryDirectory(prefix="car-parking-") as directory:
                                root/"app/src/control.cpp",root/"app/src/parking.cpp"])
     print("PASS: no-encoder macro combinations and diagnostics-off compile")
     for enabled in (0, 1):
-        definitions = [f"-DPARKING_ENABLE={enabled}", "-DENCODER_ENABLE=1", "-DMOTOR_CLOSED_LOOP=1"]
+        definitions = [f"-DPARKING_ENABLE={enabled}", "-DENCODER_ENABLE=1", "-DMOTOR_CLOSED_LOOP=1",
+                       "-DENCODER_LOG_ENABLE=0"]  # 主机测试用假编码器，不编译采样线程
         run(flags+definitions+["-DParking_MonotonicMs=Parking_RealMonotonicMs", "-c",
                                root/"app/src/parking.cpp", "-o", out/"parking.o"])
         run(flags+definitions+[root/"app/src/control.cpp",root/"driver/src/protocol.cpp",
@@ -45,7 +46,10 @@ with tempfile.TemporaryDirectory(prefix="car-parking-") as directory:
     run(flags+["-DENCODER_ENABLE=1","-DMOTOR_CLOSED_LOOP=0","-fsyntax-only",root/"app/src/control.cpp"])
     run(flags+["-DCONTROL_ADAPTIVE_SPEED_ENABLE=0","-fsyntax-only",root/"app/src/control.cpp"])
     run(flags+["-DIMAGE_ALGORITHM_ONLY=1","-fsyntax-only",root/"app/src/control.cpp"])
-    run(flags+["-DIMAGE_ALGORITHM_ONLY=1",root/"app/src/init.cpp",root/"driver/src/encoder_driver.cpp",
-               root/"tests/encoder_hardware_test.cpp","-o",out/"hardware.exe"])
-    run([out/"hardware.exe"])
+    for closed in (0, 1):
+        # 开环默认不再因编码器失败拒绝启动；闭环必须拒绝。两种配置都要验证。
+        run(flags+["-DIMAGE_ALGORITHM_ONLY=1",f"-DMOTOR_CLOSED_LOOP={closed}",
+                   root/"app/src/init.cpp",root/"driver/src/encoder_driver.cpp",
+                   root/"tests/encoder_hardware_test.cpp","-o",out/f"hardware{closed}.exe"])
+        run([out/f"hardware{closed}.exe"])
     print("PASS: encoder/open-loop fallback and adaptive-speed-off compile")
