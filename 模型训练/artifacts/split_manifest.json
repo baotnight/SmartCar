@@ -1,0 +1,2448 @@
+{
+  "labels": [
+    "武器",
+    "物资",
+    "交通工具"
+  ],
+  "seed": 42,
+  "archive_sha256": "b71baf0bd735edc4db29a6e592ce3e6a30489708d06b6945f67130cc6846512c",
+  "counts": {
+    "val": 30,
+    "test": 30,
+    "train": 244
+  },
+  "images": [
+    {
+      "path": "dataset/武器/A-枪支_firearms_130.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "2539c87e8337b5f4a37f87eff32184d330d49f9229ef914652f38240e0c8492b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_130.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_088.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "4c3acf474436b544fb4cd3f78e7678563254b95cdf68956a30b34a331a1afa82",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_088.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_168.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "c849976962107ad2fd1e8d0915bedf3908b40f79b8c7407f2f9315f7264fc9d5",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_168.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_114.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "d2c7b2d90c7df9f3bbf4754f54366ce5682a1a33f9637fbbca8ce9671fa9a36b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_114.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_084.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b31e745554d3bb7f0a06452984459f5d40994cbdacbc43b037957628af166b01",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_084.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_180.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "4a2f911793964e22177f389e347ab6abc4a0b01540ff703ba5067132d00dda98",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_180.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_062.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "965757eae35e85cdb59fa6a6ff5bec58b7164955663bb5ae10e4fa41cb063d63",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_062.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_118.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "9e6c5f4448304c9433744348cdf99285bf51f250769e2f4a56a8fc69ad7b2bb2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_118.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_112.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "18cb8533500dc49475030b1b00b408e18ccb09123d280cdfc2cec038f29f927c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_112.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_034.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "48b22c611748bd6f548f8941d83a9fd0176ea9e35920841e5534ed9f5f634f28",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_034.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_041.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b7290337db756a9f9a130ae6438f72e0088d57ae0d108b62d8a606c37c78d3e2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_041.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_094.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "ab00c0e95a701407ae8c536f77899bcf9e469e52f457f364736ec620fd9a3546",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_094.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_113.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "ad1a962b89b98ad678bd4b9e6741a576fb318bd0fe7bdf76bf8a1484e98b7ee4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_113.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_184.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "7f661d98bfa3d0bd62dac1a65df69d46c356e3f0e433181ef5828e9ad904e5b6",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_184.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_120.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "a52ea45122cad3f0612bb43916bc9a7ae120597d99806d0f01f5cb993b50ddbe",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_120.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_018.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "f91e1bcbce7fd7fdf7ffd9910cb51fa38ce80a96b6ab3f25e63daa62684d34ed",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_018.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_087.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "00d21f2196565b969cbda8d49b8257eb550e690146117c7b4dce065e3dd153ac",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_087.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_175.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "c98762864633dea1c6d532a952f4e7ce413980301f33770bd5e98f99d3f3a60e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_175.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_021.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b6bfb63dab0d337ebf7e49f7a73f2ccda20f56d10635e82ecbe813edf03e4d1a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_021.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_194.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "1873ca35bad2c7a656eb6632886807ee090e45aafe4a774c7b878018dfd441da",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_194.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_040.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "93430763b69fad5e31447c3a9a60036c826da97a535972c96eaacf4acdbd5712",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_040.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_126.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "003291a3c39aedc9b63f2892e4bf43cf42d423d1bab1dbaac2c52dd1c7cdaba1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_126.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_090.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "e3dea9b3fb2447bcb7dc20ceb0c42bf123af9c384add8f5b38c92bdec0893c63",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_090.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_132.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "9afb6bf06a767b4ad8c9391ebd4ac889e34eb6f9b938f7c1656eb5c422cb052e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_132.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_102.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "f0b5ea8e0349ebadc47c6057471a19e953d4cbc444266dbf5533ecddb6ae3c53",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_102.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_002.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "ad23f0c56e76664012df8177d73103547c858750912197e7a7103c7eccfbe05c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_002.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_103.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "3ce9026c24805628626fd571342286dd11a32adffd361013e4a6cb1cef554c82",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_103.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_176.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "2f9ff0a9a572b7c88a26ce08e04dc08e7624ff47ec966a67d31bb30b6b09c8fb",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_176.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_065.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "fc63fe9f62f8d1b7db4666fcf8aeb1c560b9cd09b79b512d641d82af84b5f681",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_065.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_122.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "145cdd4a38c44fcd5fdfa7be8b6a7be5d864c2e2896d2bfaeb35c9fe8190e01c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_122.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_189.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b6ca6816ab709cf30fc27a8f36438a4615168fb968c965f6d46fb81751c98fd4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_189.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_108.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "958f3b5b89c187948cd952049439932aed9cd15b76c3c91c4a591b1fd8243e7b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_108.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_042.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "672c6b339c986693f3f01007c98a6c06de260bd082d14cf99511ddb68fa8602e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_042.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_129.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "ef30ecf2863709dcf7209c4de7af5d3468a5374b7d38dba05e7aa0e80a9492c7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_129.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_119.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "1f4f78340ac33346750b42b8b00ea01145e951a2c11d784bb66d1029001a059e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_119.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_185.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "27c9074998522e6d4a915dde1d2e77a95a0c3718f20bdb85cbf08346b64ac68a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_185.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_048.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "1f6d66dace2b9ac252ea36f072744a803b4bc9f735e1c648614c2a49757c84dd",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_048.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_134.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "9dde0043b5f3f938fec32044a82e04ff77fa9b168966d83b05184dbf50d7d88f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_134.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_188.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "f4db875163aaa57874d11761b19a9c0cacc369e4740b464e3e43aebb1ac5dab4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_188.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_006.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "fe74f85ba8141f10a48ad1c87ab645ac64285f7915872a4633457953bdddac27",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_006.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_111.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b5807bd30640dcfbda4841a9b30a9fd73146fb5f851ebd8ee4058f63d25067c4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_111.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_128.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "3dfefdd7c3aeda3bf128364803c11a446625b28faa27f6d68b0abb60e4e4c241",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_128.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_024.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b3b96c6d6edf4c8000bd1048b558ba845712abd367b662660d0472dff64c8a22",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_024.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_121.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "296ff4ebdeeb5e74b13bdca5534891386d2eec567464ba727e34331a323dc769",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_121.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_136.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "940940376bd265071d3e15e2365cba9452051b7df2bf9c28c5ef382448a7e9c8",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_136.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_027.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "3385b426fab4d5c727bbd6b8f2194e33c5f5ede90bbf388ff86a84752d2a6405",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_027.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_032.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "03f563e1525ec95e39632c7aeb314b12353605e5bb00ef3bc0457d483b00114c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_032.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_049.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "95d7e6d0b00d04ff8231e94d17abbcd64371c6a09656d197891ce0a09bb91169",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_049.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_050.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "4c15028384f81713d0b3be44bd53244e30443f9864dbdad9dc8cab47c8cd192b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_050.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_064.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "ccb89b69a4ed2cf02af04d4a98fd80a92d03ba24d7a681d535e14cf47a8ecce4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_064.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_179.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "b60b88dc7c8c4a34df3a13a968f5313ed67d5163291b1aac13b369e11e06bb1c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_179.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_004.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "897be2c02a0a66d2760ac99db0573247b741fdd716a82e22e9b552398aba453a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_004.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_029.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "41b1552f1f0e5278757582f62370c6d166842fd332058c415c4e2d2a6d4d452e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_029.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/A-枪支_firearms_131.jpg",
+      "label": 0,
+      "subclass": "A-枪支",
+      "sha256": "bbf79454b337c6b668b8d5498d891325487f37bdddd1bc8ed2e51b6aeaef98e3",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/A-枪支/firearms_131.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_086.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "e2ff7e877699061068a6066cbcbfdbfd2e965814fe5be64ec2155e17a81e215c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_086.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_131.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "30493d107d9ac4a4ab5254b8ee4706f56585c2260f5aab1512f4c8151c8938f6",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_131.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_088.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "fb2d012ee8fea5dfe5e9c6c47f85a31d20ec33736334052e7a0a6c2e23bbe7b2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_088.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_070.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "74f46401b8f30548166fd12e4c94730c54e998392203d3765bab1e3fbf200a55",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_070.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_101.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "07c1cbfd3bd723c69d3cb3325b6b5485080da4b75fdfab573fe90a9758a583f1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_101.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_142.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "db50b226b807f8ab817486205709584d542c149b2a968c7e355f1fde1b3c8a82",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_142.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_019.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "e89426fbdf595cb80780cbe4b4d019021ddbabac1915b1387d37e50e9dae2da2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_019.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_011.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "bd1470d96c529e95eb357d8fae75a3f39a8b00af985487fca422e86ac9700c16",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_011.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_090.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "3be944926cc70e4165c738302db43ad98e7dbd53d4d17eee06edb4f8446b8d3c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_090.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_027.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "746a4c57d53d3e38d01aef18465ef513abcc7ff6e7d016d60e3c483e26a7967b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_027.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_102.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "bc71d7c27af4512dcd047fd8ac3ee483c930d49f4bafd1d4034203329eead759",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_102.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_112.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "9298645fc43d5b872339d46d92c2e6e0c81f6e93f27a8086738c59b9d9ce219e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_112.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_109.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "680e050d4bc6ab42f3edb766b080674e897226f07c7dae66a03b081e9fb59b1c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_109.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_124.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "e4ed7320c9c53f859d292c8dd9b973c8c3bfdd43131169c95da808955558adb1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_124.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_104.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "11acc7231f645d430fc6bcf45dba719b6d3dd0ae2d0dcb1858883bf1e9d27057",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_104.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_118.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "ea3cadc6b718e2f4ce0b18c852b426f755fe049556bc81db9b31e6885a14297a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_118.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_154.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "0a8b5e77cf5ecb24c4b11547feb1c05e6165f93dd7a4a7b1d182663daabcca62",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_154.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_040.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "1faf6cead6aa272a905a2c0533fe6b2d0b151f3eae219d88cc03eadcb8aa9f81",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_040.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_113.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "0a706a70807b83ca5db3852ea35adb95d09927d9af3e91aa2f2a64bcd6f101be",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_113.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_119.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "5abc2fcbd9bc722d5625ad1aeb70149fca7c431d1f368549c773780711362167",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_119.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_111.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "0c9af6e84b1df18c62c4dd76278f981f45c0ec3f79f63ae7cf9655a262afdf86",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_111.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_094.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "733ed45f5fc2788530c6cfa593f68ae0f666b8abade9674c9b916d9dfc021e42",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_094.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_123.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "5b1a7cc483e861424b0ac394e81e235bff7cccd3429520e44ea7d9ac0fa499c9",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_123.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_095.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "3d013efdad87d73c19902cbefbbd987bab1c21e1d3a6f7fa9489b590b4a0b2f9",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_095.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_103.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "a6fff7f203ba73e973b8bec1563b66af353b2ffc12b06299d950ab39e4cbfb3b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_103.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_097.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "4637874be87d3375ebd2f70cd56742d068cce28a69a6c0be82b5dea6dbe558a2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_097.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_045.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "48c379861437d1e01a3d204025b8ee577c688e79fa7a8260d8ede220704a0ed4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_045.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_096.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "23a00028935e6ef66c03e773466dae59c625f3df63e2eb84b4874aa61ab62588",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_096.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_132.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "a1fcf82e9bbb0d24c91df5e9f02b5bd81188aded33e58cce42aa49a8cc67e18d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_132.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_108.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "d9983928a80ea4527987636701fa546aec60c135d0a414daec3e4c85d2bea95c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_108.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_082.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "42575ba1c0c4e0fcf109e21240f99ff72fb754657d427359c77027ac5459d5d8",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_082.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_081.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "ba30fe6893fc608aafe0870f56a46ba28107fa183d2f9482a40388ee06b604a3",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_081.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_141.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "177b18a441a201dcb88b4ed536346c23b6c476870ce3020b694426e8eb93d0dd",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_141.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_105.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "15bed3c616a8ad2d97c21e48569c8fdee12e89b964cb3326e37b1d012aedf9b1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_105.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_092.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "03a78af41a96bacc8ccf361a93774fa63b3d7f6a0b6b7bbe7ac73c7e6adebf5d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_092.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_099.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "db4a5e6d615c7d7afee32258765664c4a0bdc432905d7d00d4ac167ce0dc7512",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_099.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_035.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "c36d2c4448d89414b7c0e21912409351bd59db4785f04eb123722c5d6e1e9435",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_035.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_145.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "de77816c493044a7c9a473b1ec209e6625aaccafd981f6e1a5f77810d829b457",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_145.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_033.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "41ba854374f4da899b5ae67228ef401ccc921fd4f1decb20e86c2506dc64403d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_033.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_146.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "e4a1a96946e4070d444b6948927b1d560b18f33d40387d5a4c0f3fbc3c3f5435",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_146.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_087.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "c041b50601dc445345988a0e49b597e3d82f1693ac73fe7b0cb69e159f332621",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_087.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_025.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "c9e48af6f3a6e2ca08ea4d3d985917d06d47e0d3d5563f573957d9484e197f8c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_025.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_030.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "02f575363652bb88ca6b81e1fa48fce9e76a84f0841ea2458b6e0c9d294fb461",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_030.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_083.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "58d69248d40ca4ba906a9185e22805e31c4f70841ce274c160605fb9d0497d77",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_083.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_117.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "5bdef28582d00b1ba1254048f77dafcc01ef29d8155a023589b26a2d6f426df6",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_117.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_098.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "9d0aaff3a7a46bd2ecae3a7041085d74296eaa4cb59a9404dcb399f9b0b5e89a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_098.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_120.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "8173f7f43207c924fbc1ed875aef4aa96fbf7532131ead04345ec44b4ae42c7b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_120.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_121.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "895091cb5d578e6740452b92da4ea9d8631e7cb17b2e1b1c2a3fa7b7b5d65b1c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_121.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_093.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "85db9a39fe3fe94cb1328b843d68002a908bb0962acfc51c0576fb7fdd33703a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_093.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/武器/B-爆炸物_explosive_114.jpg",
+      "label": 0,
+      "subclass": "B-爆炸物",
+      "sha256": "3b22fee124520f63ae1ca37ec1ed7410e4d0fba357710d02ef4eb961e3897325",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/武器/B-爆炸物/explosive_114.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_139.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "587c644fd90b0a90a80f79a6f5cb0eacb2fdf6fc28c440b2b9e009b4df5063ed",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_139.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_058.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "4d5155172eb256cf0393b97f134131e204401aced330b2ace815fe91029ee078",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_058.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_135.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "a1556a6fb5d0f38a1cabcd0a6136cf1e9a29ccc3ca0c875c318fc31457cdcad1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_135.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_039.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "4dc0f318a1ef7625bb0481188d1e2b4ca44817cfde152052dc6927796064e125",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_039.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_046.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "b9313299ef47bc9c5a7a137635332f03f93d73d76f83fd05c0cf0b2333c21789",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_046.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_049.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "0570e1617724165bb27bac7682283a52b28c733f2494b81b033b84ff20fbb027",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_049.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_032.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "bb023983f3f739752bb61ece9b6fbe444d841196136912a6d547a2d56f9c1db5",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_032.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_047.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "e0edeb35da6f54156e09f34065b91de7ecc4bd18cb6e89a758c51b37fe47c1a7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_047.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_056.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "bacda8417172537d253d8cce1f8f4ffed1faa70834c5c038631d3d3332740830",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_056.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_060.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "49981b1fe4445fd85c56574fe436d5479499d63f032fabf3f7d1b6154cee466f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_060.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_038.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "d7869ecf28e0ce34b5762fa5ea161448c35eefbe6e6af32d87b1b830363f1d0b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_038.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_001.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "3b17935c4f88fdfc5064a1648d53279df429b2e90e4de090a9aa87c87a2c25fc",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_001.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_097.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "912a3173830daf05e9a65c712167174891340809e645d8ac3834581d49304a8b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_097.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_050.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "3c3db1ac8778c1e21e110a6428f534979c27354df8d89bc12448e01d1d9b84b2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_050.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_133.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "2e2e4247c50e24977a3a7f205c09fada74fcfaa4f32dae193fd386e2c56bea6f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_133.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_042.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "10ddbdc8c57df0861ca47dc854017eaef1f9748728619283bcc8951c1a7c14ab",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_042.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_045.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "469c750e912540d85f7253c792a37829c942666ae2e3c005e8c7066f88fe69b7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_045.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_040.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "0e832265a313f4520f3fbc1ae324ae0fea67aefe48daf8d42c0793cbef0c0f33",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_040.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_054.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "d2ab7e2a20db9c02bbe8b751aeeec5ab771d1915d9a18e32f0cbc20e4862cc29",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_054.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_141.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "30b90c6dd3a96df4745b0244b44dc627ca1978a952e28a528c177daf6aaef0a7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_141.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_024.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "907aa46b0340f8bd6fad5f967b2ae8428947ad06e0cdb50bd95d1840639acb84",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_024.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_142.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "ab8a7996f50f726441934c9dd2b0f693b2fdfec39003e51f88c8c752d34f1567",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_142.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_137.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "61a598adcf8530eb3512afeb6a36302509a76838402b7e05b7b01d81fdfa16f2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_137.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_013.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "2b2b27dc6438d3d58f6ee8fd2231a679649f2a0bd0dc1f81930c1deef06f469e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_013.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_007.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "c06cd8818818674c8ca2b02df0de756b006d8df326877976a2b9b105bbdf59b9",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_007.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_052.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "9b4c01f0276699ad98d69bcdaa5cbea13072bed3948f6618f1c559280b7eeb15",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_052.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_010.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "8c7648be55c64ab71d70bbd5f3bcbf84176f9f05944ce0b66dfa42e6c8db5d91",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_010.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_132.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "7bc13af29e3fbcf1af99a95afd7e05c2ccb96b8c7e99deb6381eb60f0440e7f7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_132.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_144.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "ae8120bd28078e8d14aeba3fa425b122ae22b1f9a284bce6185ee9fd76ae6cff",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_144.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_014.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "629102437df3e52b6dd5c4f0fcc3c15e2966e51fd284894cc127bb9b449d34ff",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_014.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_035.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "c16edb835337db16d7a16ddab9dae50e1c5eff4d19a298d6e6a942f690e04e73",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_035.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_051.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "7708b89494e3fcd61e780dfaf32ffe50c8cd66757ac3096d7212a3b73bc98645",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_051.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_138.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "6d6da8682ca7d702008cef00d3e31923696994c2a3776560350162380c89290d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_138.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_055.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "8f86ecc40c4cdc2a0eda8466ac8eb4030c010be889aabfb610920bb8a066ec1b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_055.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_134.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "a7f5ddaadbfc5385760db2a741705f824465685a0a19d0b34bfdda96eb6cfe9d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_134.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_098.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "a1f4d27c35ff6abe204c3ccc942982f754dcd26dc70022c99cae058af44f2d8a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_098.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_105.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "28593cb9eb19edc81590a452f539f8f766c1f424d3ee68fb305b5190615c78ff",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_105.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_043.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "1b1d1cd1fa5ac70ee8589c0177ecb1927cf7fb4ad2a1707b177f2291bbcb0316",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_043.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_036.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "2d720ea151820686c868e3a11d6a7fe478f3b0fe44d3d4d8977aefb30d5a10fd",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_036.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_044.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "a90eddf7ec8d636658a6cdb3e8b2a2ca67cffc288eaf809b3704423ab044fc5a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_044.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_037.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "064c769ea2c7d22a215f9bd6d8ed7ea4e7e6771c4efd3708df1a5c856fec03f1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_037.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_057.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "4417efc21fdcf1139c0e996b88768ec304165868c703163c88b4cba8d464e189",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_057.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_143.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "8ae3491a70959d04217e37f647f2e116aad5e118cb2b96ff008097c04dd8e3df",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_143.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_053.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "a88b4073731bb3ebb1b671d54631bac694cbf9efff8e67ccb32068a7f72481e0",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_053.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_059.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "47b2503eb7fb35e9b8cd21373cc4fba5ad89a5478c89c8a6569f3b926b0cb58c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_059.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_136.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "ef1bb9b64967b6a2ca6477b6711c3c33ca6f38ac93415ad39e0d022865808a3c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_136.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_145.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "639f56acee1c3f5433d6bd71a7d68e7edf5928e925759eef4e8d0ccb03a60de2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_145.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_048.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "954260bbbbf18cad6b22cef166da2266506d1b478f797ba8793dbc86d70af3c4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_048.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_140.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "7dbca94c32605cea5ff513932ab6916e56b222c3ab017bc08bda0107da357fec",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_140.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_131.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "2daa4a24c8bd4e53d844fb21c27b850ec206dc7f22c863cc36757e0ac362af1d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_131.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/C-急救包_first_aid_kit_041.jpg",
+      "label": 1,
+      "subclass": "C-急救包",
+      "sha256": "8eba44bbb9ae662c36c826cc77e64735a9b97bf79ad7a85d9c1bc5cc6622d722",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/C-急救包/first_aid_kit_041.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_167.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "0639cb5f9fb5309a3fa5063733574fbf3b0a3d4ac78e1b8543c7a68c91aa515a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_167.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_135.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "3374a5b7b104a124f51abe4c6cb97a4e4ca153bf876e3ebf631bc9b1c77008f1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_135.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_028.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "3b6e6874579b1944729c5e60dba2d6669804d588fb7a22860c8a84b265c9e48f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_028.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_105.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "b08671ff5d7cec2138b68de20e3ca86c2a9eb26b9635001b54414a5362d405ee",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_105.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_145.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "c06c00f9986873a50a9ae312247d4980e6ba717ff0baaf43efbff2f4ecbd648d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_145.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_122.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "eda34cc9e207159ff46ce673a73eace602296d3cac9028a57d52c3ace833ac4a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_122.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_116.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "56a1ec45f76169d8fa89a151831403935e9a40abac4d3fe0d5d853ee8335f163",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_116.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_155.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "544a2c72d6175fc15989dcd0d3dc2815155a096887c411f6e1255d40a7a1c129",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_155.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_132.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "0b6cd743605f093a7f514cff80d48841401c872d927106c553cfa2bdac00c22a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_132.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_110.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "4df0068af71d91ebcf2fab2d9ee3bf4d667e25d9dbaf039b78dd1cdebb540c8a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_110.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_107.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "881049c9f85364fd97bdb751ff4e10c78ac2e1e62d02f469996ae1a14743515d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_107.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_037.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "a7422300bc35529c612f4c8c482a74cba4983e2818af4077e19640690eb2b780",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_037.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_115.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "07579c0bebf92d91c00285efd78de89d68271ad4f29963315efd96320698a05f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_115.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_141.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "baf7931dce3c73850ccb376ff1701c0530b7503c7dc9282786b7b73fa5087b01",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_141.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_162.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "14a844a6e74f78bfe839329cdd3cd947194ca9a69e89736f33e6f36938487f08",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_162.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_027.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "b8cdde5e384abf70d688bcf7f8b3c81d541803cdd05afe70daf69d753b7ddde5",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_027.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_138.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "9e978feb2d54540055a3c305d001c203bd5a5f588887c3c990cf63a75b784342",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_138.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_137.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "8ff1ae89367c8cfbc0354f49f78f479d20f89e4ec0057930c60bbe02cab513e0",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_137.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_153.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "674f946477e01ddfbdf8ae5c9a44a55a0417c4bd039878bf26cc4725d899b1a1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_153.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_023.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "2d9a759032d69fe93932dc2fae7ecf6ce00e14c272df3554c8ba727860f8d071",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_023.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_111.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "4a6e3154f2b0dd13207ab3a7077bb3ce1f1e4868332fc9cb6cf8a46213139003",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_111.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_142.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "79fba092410c6bceb4e76f2619315ece2280c4bb145e769380f92040faeb7261",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_142.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_022.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "0a09da1788eb0ab39742e530c521c1dee009337a6a253113cf7c93fe1e080713",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_022.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_030.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "f927f07a977616920aada1b51950a9f223844f10f2da7d92a50fa2b8dcf2fb52",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_030.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_143.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "8e493f1b8d84284268c0d6107481677f949f24d284fbb2a468cb32ad8a811856",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_143.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_123.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "00b48c1e051af4c7a4c20667762d78d79c81787bb6deb16b07cc17114c84865a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_123.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_131.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "3f03a5d06837f31abca0b5c24213609c90a0749d8b5cbee10d579a2b4a81ad63",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_131.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_157.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "d81863f091bbc306dd2836ba68223fafe6a973be60a825af0e3462d97ed265fd",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_157.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_024.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "0afb878d52fa72388e7c7964cff8fbf39366d807236707bb05b3c3092e9eaae5",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_024.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_149.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "e4497e949a725f1de2e8fb782d015ab588bb870ed329c0262efb50b84926dd27",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_149.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_108.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "2098403f92fddd7527d7f7216d3853d51aace21d69e60716f8dbcd5b4b8cada1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_108.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_113.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "4257e1930c34b67dcb9008532a915daa92af83d481847700e48d46d91dfdac49",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_113.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_166.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "bf9a4c89a0868ae9d29813a3c53d1903d3a324b3af58ced721550b6b74139e69",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_166.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_140.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "c3042aa1f9fa98a35d20bdad63f74fe3c84b2c145fc761b5cc72c8abbade2c03",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_140.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_171.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "3a693878ceb52cbb687d3fb20d44ee8dc306410d46942150f8a50c7b246d8d53",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_171.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_121.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "707b77a3d5fde46b79e28c29b504e41c6d55368d0fe7db67d4c268568d0872df",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_121.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_038.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "6a7fdb3efce7c4da679f82fe660099f79d7f444b696fb0dc9134298f9ccee756",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_038.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_104.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "86e0f0b11220895ebc9ba4a51b10f8bd0c52e9b390e2b394a773eb889c61fba8",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_104.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_147.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "500f9c50aa7ce8f3c2be4b067eb29e0665eeb59c3be5e2efefea6ce6fede7b1c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_147.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_156.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "79a3519f688258d09d9b31ed6b5dccfbdd4f0cea969ba3b58a110cafa29cbb52",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_156.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_154.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "6927f551fd5fc36ec051b5eb9de700f2004704422df53f11170a07afdae5845b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_154.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_112.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "db02022cd45a3d2aacc6b5ea4d8078caeb97dd21042f1bd393536b5565316dcc",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_112.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_150.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "27d28de1c27aefcbd578aaf258d32082caf7f381c45778ea8de7ab6c90a6ab08",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_150.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_029.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "cdadc7c178ad80e8c7daeed5bc24755ae1aa7e64889373972c425d01234f4166",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_029.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_163.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "9b0de983a63ef0dd37d7b1bc9adb2d3fc7aa883a75e9e59d7b8cf87700228226",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_163.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_040.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "021b35ab37fe3ae673493fcc85e810b6075f93db47073cabdd110d54838a2fb3",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_040.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_139.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "b59393c1d7f2fa50403196fbb22128be021fba74618242b7390fa0b7c25be613",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_139.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_109.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "3f275e42c9ff1e198f4896b27625fb1f98fe488986a135d1e5008355353dbe6f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_109.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_164.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "529229ee96c6df63920279c45d1373c12489f293acb5722d8856ad4c06604f1c",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_164.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_159.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "0a09e2bac7eec6e98ec5f07bf1eb2291ab15dfb92155da80033baee2d87e4929",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_159.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_021.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "790d6f42ff77e1eeb942e4ebfbd84aee765ec98c9953d0f2ff4ff4e7d83a7e2d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_021.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_136.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "9f91fafc6271a79d6646715afc9788dde40428912fecfd4eec5277de91c9528a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_136.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/物资/D-望远镜_telescope_039.jpg",
+      "label": 1,
+      "subclass": "D-望远镜",
+      "sha256": "487ce10c4ea6f2a74e61a4bbe2603cd8a2eaa2174a8b1dd6013c8762160cf59e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/物资/D-望远镜/telescope_039.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_105.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "b859838fa3b862b4e4e6985f031cb1e5c3e0271e1c14386f5131edb813ab5887",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_105.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_038.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "8ca84693892cf5b8ee431a73840611c671d1caa7b64c175f1386f34b447d659b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_038.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_122.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "81b9813bfb02a670a1b514c21605611e7c7ba363bb3f86b5417930c0df7fbcb1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_122.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_124.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "213e6c9b355a3121bcda6575d79e4ae1bee5ae3c159a58653cb68cc2965845c1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_124.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_023.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "b1c697f20cfebb1e5db69002d3ececc379c5be48b2fca33eca380fa9156d86df",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_023.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_039.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "b5b19eccc0114e2d7d7b90a50ee2ee809061b028526525f6c67059b23e24c28f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_039.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_025.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "7440a50b0125ae8c3782a1e03c9ae26e49cc43be2c4bcd0bb447a6fac4c6ad67",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_025.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_100.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "cd34b11c25f6b39d2e8eafab5b76d37fce69bfb9cc1b80bd3b788b45adeb1e78",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_100.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_045.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "0335e715dad7c6576c94945ffce5e8bd74537d5612507e0d6b4064f631f4a144",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_045.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_091.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "3106d1b3e7795236cf069063d6efa0a6a0623d042cca8b3ddcc271ebfd6d492d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_091.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_031.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "a1588f3ce807b610ecca04f221767c899739a2cfdafa041484bde39f1622b8a9",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_031.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_036.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "a51785600dec7869059cf8bbc16823fe213a637cb8bd183f5b056e62504d09c4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_036.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_059.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "c8f95dbb8015e16abe228ef08e3bde03ebf3d39573160164ce6c61b94b4c9729",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_059.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_099.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "18ba7f203344247789834f67624c1ddb0d1ce8137f094007198a8c914ac973b9",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_099.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_014.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "d556a7107ca94f0e9468eba4458010abf7ad469963b509b8d72b98be09d28408",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_014.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_112.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "97ac5ff161014c4ef2cc004643d8922db63b2a09bd908686388f6c4c01be6f38",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_112.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_030.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "3cd57166be6956a61e9d4357a4b4d6b322077ed5bdd1864f31af4bf6f8bfc8ef",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_030.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_082.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "5fe5cf3903c7a14562c8092586e85b78b5ec82a18dce5095d472421a52419f0f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_082.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_044.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "bce046eba2de917cd4404cfc4c88032002b237605395473d2b0a5656ba861a75",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_044.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_093.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "80f44c4dcc90a5c7510e295f63e2f7ac6f6cd473deae11be73554777214c5a16",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_093.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_032.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "244fa66f4e3aec216f663b6b97cde830da1dd16252c0022d31fcabffd391fdd7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_032.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_088.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "1ca1fa6d208c54e5548fcd471d92b80475bfa363c7cd58cdb4227a59d750bc0e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_088.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_096.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "7f0f6b0954c6d1f37ac1f101e64b6a83f130d4dff1442d00ea6fe6d3ae57a2c0",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_096.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_098.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "1693e98681cbf7f14b4de8e8104c775cd7e2f7e5de4cadc273b5dd36ccc95715",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_098.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_101.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "b3c3832a06e4d4485b094481e924467c746f3975a617797b69d596e03bd717ce",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_101.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_066.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "dda86871d249511bebf170372ea9741dfdc783f6ebb37e05b468a6755d87aa4a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_066.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_077.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "6980cb557bf81f73e0f3bbdcaff352b582d3d015d1bf6a4a2bf556b82494a373",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_077.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_008.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "c16161991f86c615e469803c8cc94673926f61e94ca16dd1e1382f8d02e83876",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_008.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_003.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "f44777deb4b3e933b0efeec5a90c17524ead8cf61c80c90a745d539ac85723b1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_003.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_114.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "0052f14d4408ef48e04d3ea9de3efac09e107ddb9ebbb5c14e3d8e5cc7c79214",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_114.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_050.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "24a8edf8e3915ab497df9d3e9423d5a2a12d8227cf5725c3362f5299f4605e6d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_050.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_106.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "b86ed0876c5aa3b1f7a411cba41431ba439a118e9740aa5d50f2043d02b8a981",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_106.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_007.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "7a65526556a643e09dd3d41f72249af22d7b9adfcf772bc365bf71892a240a45",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_007.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_068.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "b998719bc1475471c956340771725eee24725b5519907cb301edc84501aeb007",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_068.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_021.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "9e6ce964275f1b5d7078c606be543e0222e9b78e930f772219ecab5e7b817283",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_021.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_041.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "d945bf1941550484b078b74776652e52069a72f809dc0b246ddac77c1667045a",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_041.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_043.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "99e31e7ee16877efaa76bdfe476ff38aef533c73f1477dae40acfe2f8c299c71",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_043.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_026.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "d9a1518208ffddeacab7a324cb676b7f49b26baeb95c51a4a46a8da9ab0d8ae2",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_026.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_129.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "d58c5ac3e6497b927b3b58be81640c79d06bbd9eeb3fad79aa204f47852985be",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_129.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_104.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "63119d8967ef89ff007ba998c3532a448218aef9cb72619e47b3e66643967dbf",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_104.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/E-装甲车_armoured_car_097.jpg",
+      "label": 2,
+      "subclass": "E-装甲车",
+      "sha256": "e299a290f55c61dd235dfd188843d4a0e58c10f6a119092f74a24df67f158a80",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/E-装甲车/armoured_car_097.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_129.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "6f2fd1c6902e06b6a98ed67998f802717ee22b5db9d466a5862936ef19358699",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_129.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_018.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "245b781634d35bc19b8df66d2cc9189de7c57b3e160e53e9916dd453d60df119",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_018.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_146.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "122a954264188444165682f20b5af5af4cb7629cd5a43bf87e423ac1c1994f60",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_146.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_104.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "a3c523840c1a9386e838761ab70a45217f8218da243a61d0d90763121f90bf16",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_104.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_120.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "42a9e4c411c11f0df586a8d2aa956de73913074430bdc654c10793a0c0ddaaeb",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_120.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_042.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "ca14097b8e2022ebad7972bc4d23a1a305e7afb4465b717e20db5fd515dfe7aa",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_042.jpg",
+      "split": "val"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_127.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "4e7150dc1a0da18bfc36f9f61cc119095531ed9db81c516141bf00d0f9d52677",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_127.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_047.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "872262b5819097ddd7b164d859098a6d3cf9ae67be43ad466bbda77763736155",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_047.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_121.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "08b7dbf8f1238a0a373faa11f8af68f37f4a15aee5223fe1f28b82c150607db6",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_121.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_107.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "1d6e0f2419188c5d52f07567ac94ec3df0d1fdab54eace67228653b811a130e4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_107.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_108.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "f3938e83a60af9f6ec1c218246f55e45436687079992da06f8ca0a29f1e972ed",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_108.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_130.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "01318cbdbb95effc0fa72e1d142ed4a0422414dbd12d9aba479d38b7831675b7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_130.jpg",
+      "split": "test"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_113.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "539f5b5aab96151a829c96b992edb7c439651d6117fa78b30fef5281baa9fcb4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_113.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_136.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "22214c1193bf2ed1dbcadf74f7bdd00776c475d3f549c22869fbed7412e2c607",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_136.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_131.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "03bd41a3a353af9d72aa262de463b2c1e939bf93561ec383127e5a2f88442f68",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_131.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_101.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "78ff947fa2d52012d93dcbd96d7925458d5da9df73cbcac59321ef68a94014f3",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_101.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_020.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "7d8071ef1fc113e969d286000b72c7561de5c35faa122392eba06572e1300db9",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_020.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_126.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "c448cd423f10e13574267c7d8f98e3b0e595a0f64823169846e848b94a55918f",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_126.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_143.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "9fe2c9d63dd0e022053620944bd1566c1c57da3e8512eaf29ffc4f851b003d29",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_143.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_001.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "6d26fdf11488aa5cca0aa7d657ea49d5689976899673bf48642b16f5f1d79eb4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_001.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_114.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "d45f5f264243a3c774bbecc4171ed8213048160df532068024c0cf921d467b6e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_114.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_109.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "04bd82e8f1aa58bd655577350de73504c06c0b5907dc1e6cc95feef3e6ba03fb",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_109.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_002.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "599f8975e6f90b8cd7883c3fc10dce73436880e401b7b9bcb69392d3de01008e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_002.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_148.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "d281800f64fab236e3cbb1ad1dc4c548f496b4e595310a9170cb642e5eaaa7bb",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_148.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_105.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "c649bfcdc667deecc5b534a7342541ae2592b194595e5ed3c8896e5166219f3d",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_105.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_142.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "d82bdf96fa7a193c67d92890abaebc119c0e36fc25a5f037d1a5feed5ce1a1fb",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_142.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_014.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "651f9f2d54f80ae1c2a1019a83cbe1507363915e260bd6af2579e5bc23fb5a5e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_014.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_122.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "db1b28d5f5d37897f8b07178e6e5bfd37707bb41062dcd2107ceb76b28f1a043",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_122.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_034.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "ae89c02f6cc05bdd3704c130d7f28fe991f5cd2f62d4e7e741c4b8e432a19e23",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_034.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_102.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "d26421a5b035a15a8b1dc4f515faeb6ade5e96f272a10603fbe7d89a1c588094",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_102.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_123.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "5aa183912bbdca7e0b2bdd835af828429ad427091547791156cf9047c790fe01",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_123.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_081.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "c77df3d98f6778f2e9913de7e2ff12687b2841877fc33ce0092186a5868cd3e8",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_081.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_145.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "849514b299500882402d61a47faedf9c6e27344d86d24c24e4a3ae59ee6bf0e0",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_145.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_040.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "a4e8e208cea5cb22853c4a5c8e45d06252861327a0c7bdb0efbc41e488d9f902",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_040.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_118.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "b233d996a0614bfb9672bc97a1a7b52ad4a1983d6f2734fac63dc1f96a4092a1",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_118.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_125.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "6a118b5a8ebd577176158b55a793ff3e81934d52341ca17db620dbc2a52e917e",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_125.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_128.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "08b9d3e5f48749041677868db1dc992c8decf0b72714ee96b8697c24e7e092a3",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_128.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_089.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "af6aeb69f85eaaba34b28d3c0ab8730661d4b660ef319906bcd412b3dbbd4cee",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_089.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_103.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "eeaf12e23e157ecf12a2e2bbd5a09beca9ebd149dfd19de926f52bc0aefb2cb4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_103.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_141.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "df3d02241d3a1402b9b88cfcf32ca924e58c66d371af53f10bb5824a3cfcaa8b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_141.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_111.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "a32df6324028a31581bfe7a0d88578c8f79a30c69b28c885ca4176f7f19d70a6",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_111.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_115.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "2e5730dc2a41f03eb8cc0ff05977912ec3d49a2b58e5597477099e3cafe3fae5",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_115.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_140.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "1940c38e0aa9ca5ec91b6d2ea090c7dd6eb58d0df54743e182aadea8a874f736",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_140.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_021.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "aa5704c4b016c52e8f76b188c43cd1eff29f5e22810595f578750dcc5a70adaf",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_021.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_138.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "fa175608dd3c464792ac168cbccf05ce7dee81ccef8a10029961a51185a7a7b7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_138.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_132.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "d3df7429daea4c9532824b9579614351945f4241e31d6a0b4572fdbabea6da09",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_132.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_134.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "97d4ce0bb2799ff0356964e3c9b5494892ba546a19d9e91e4b6754496d9cb293",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_134.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_017.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "ab9b8d199f3fae21254161e154df76701b04cc55fb65980d0f4a8195db8d2f9b",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_017.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_139.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "f325e28cad83d9c8a8e0ce9074cb1d2c185b2ef46a8ca91a1cd6f4f9e7c59ac4",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_139.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_119.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "ba6574683b7e5aebf002ed69c114a501be5cc446883224e9e49b28bbeeea26dc",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_119.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_116.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "a534e724df4614821aa6ce9cf20f086d4bb59a8020535442ab9c9424a1df6e40",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_116.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_147.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "c9f5bbf71beee03ec3e05dac8258a0157e4f2629db896f76bc13eda8847aa714",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_147.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_112.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "cad12ba290bd002045fa448db7df9a6f1dd62d3fe4ac6de893c6501b1e9bc6b7",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_112.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_117.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "01a56bf500dd2711dd9a1bde434aeb5e725c450c51f0befe8f3cd744b37787db",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_117.jpg",
+      "split": "train"
+    },
+    {
+      "path": "dataset/交通工具/F-救护车_ambulance_133.jpg",
+      "label": 2,
+      "subclass": "F-救护车",
+      "sha256": "6732c6a93bb57b7418b09dd5792fe3aefde57a2d18bb8a2fc429a1b9398c7143",
+      "source": "第二十届北京科技大学雁过观碑组图片数据集_600x600/载具/F-救护车/ambulance_133.jpg",
+      "split": "train"
+    }
+  ]
+}

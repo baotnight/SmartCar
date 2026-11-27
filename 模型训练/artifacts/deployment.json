@@ -1,0 +1,31 @@
+{
+  "labels": [
+    "武器",
+    "物资",
+    "交通工具"
+  ],
+  "image_size": [
+    64,
+    64
+  ],
+  "color": "RGB",
+  "resize": "OpenCV INTER_LANCZOS4",
+  "mean": [
+    123.675,
+    116.28,
+    103.53
+  ],
+  "norm": [
+    0.017124753831663668,
+    0.01750700280112045,
+    0.017429193899782137
+  ],
+  "input": "in0",
+  "output": "out0",
+  "output_kind": "logits",
+  "precision": "fp32",
+  "sha256": {
+    "model.ncnn.param": "93f7e6f65bd5ec911edb3142ab32425ccaa1d9bb0126f9d7d888b7e09b6aa6dc",
+    "model.ncnn.bin": "8e4a086c6c31f682ac6f981536e1ae4a68c5347c596ea73579672f17031531da"
+  }
+}

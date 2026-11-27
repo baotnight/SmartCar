@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能车调试控制台</title>
+<style>
+:root {
+    --bg: #1e1e2e;
+    --panel: #313244;
+    --panel-2: #45475a;
+    --text: #cdd6f4;
+    --muted: #a6adc8;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+    --blue: #89b4fa;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+}
+.container { max-width: 1200px; margin: 0 auto; }
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.header h1 { font-size: 22px; margin: 0; }
+.status { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.status-dot {
+    width: 12px; height: 12px; border-radius: 50%; background: var(--red);
+}
+.status-dot.connected { background: var(--green); }
+.status-dot.connecting { background: var(--yellow); }
+.main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+.panel {
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 14px;
+}
+.panel h2, .panel h3 { margin-top: 0; font-size: 16px; color: var(--blue); }
+.video-box {
+    min-height: 360px;
+    aspect-ratio: 160 / 97;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel-2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.video-box img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.video-box p { color: var(--muted); }
+.side-col { display: flex; flex-direction: column; gap: 14px; }
+textarea, input[type="number"], input[type="text"] {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid #585b70;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+}
+textarea { resize: vertical; min-height: 64px; }
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #1e1e2e;
+    font-weight: 600;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-send { background: var(--green); width: 100%; margin-top: 8px; }
+.button-row { display: flex; gap: 8px; margin-top: 8px; }
+.btn-start { background: var(--green); flex: 1; }
+.btn-stop { background: var(--red); flex: 1; }
+.row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.row label { width: 90px; color: var(--muted); font-size: 13px; }
+.info-line { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
+.info-line span:last-child { color: var(--text); }
+.log {
+    margin-top: 14px;
+    height: 180px;
+    overflow-y: auto;
+    background: #181825;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.log-entry { border-bottom: 1px solid #313244; padding: 2px 0; }
+.timestamp { color: var(--muted); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+@media (max-width: 820px) {
+    .main-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>智能车校内赛调试控制台</h1>
+        <div class="status">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="connectionStatus">未连接</span>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <div class="panel">
+            <h2>图像 / 图传</h2>
+            <div class="video-box" id="videoBox">
+                <p id="videoPlaceholder">等待图传数据...</p>
+                <img id="image" alt="vehicle image">
+            </div>
+            <div class="info-line"><span>实际图传帧率</span><span id="actualFps">0 fps</span></div>
+            <div class="info-line"><span>当前图片序号</span><span id="currentIndex">0</span></div>
+            <div class="row">
+                <label for="storageToggle">图像存储</label>
+                <input type="checkbox" id="storageToggle">
+            </div>
+            <div class="info-line"><span>存储状态</span><span id="storageStatus">关闭</span></div>
+        </div>
+
+        <div class="side-col">
+            <div class="panel">
+                <h2>发送指令</h2>
+                <textarea id="commandInput" placeholder="每次一条，例如 MOTOR_BASE,10 或 SERVO_PID,3.9,0,1.6"></textarea>
+                <div class="button-row">
+                    <button class="btn-start" id="startBtn" disabled>START 发车</button>
+                    <button class="btn-stop" id="stopBtn" disabled>STOP 停车</button>
+                </div>
+                <button class="btn-send" id="sendCommandBtn">发送指令</button>
+                <div class="hint" id="lastCommand">等待发送</div>
+            </div>
+
+            <div class="panel">
+                <h3>电机速度反馈</h3>
+                <div class="info-line"><span>运行模式</span><span id="raceMode">等待车端确认</span></div>
+                <div class="info-line"><span>赛前模型图片</span><span id="raceImages">--</span></div>
+                <div class="hint">二轮比赛模式仅使用物理按键发车；网页保留图传、查询和赛前调参。</div>
+                <div class="info-line"><span>控制模式</span><span id="motorMode">等待车端确认</span></div>
+                <div class="info-line"><span>路况 / 基础目标</span><span id="motorBase">--</span></div>
+                <div class="info-line"><span>左右轮目标</span><span id="motorTargets">--</span></div>
+                <div class="info-line"><span>左右轮实测</span><span id="motorFeedback">--</span></div>
+                <div class="info-line"><span>左右轮PWM</span><span id="motorPwm">--</span></div>
+                <div class="info-line"><span>电机保护</span><span id="motorFault">--</span></div>
+                <div class="info-line"><span>电机PID</span><span id="motorPid">--</span></div>
+                <button id="motorQueryBtn">查询电机状态</button>
+                <div class="hint">闭环MOTOR_BASE是编码器速度单位，不能沿用PWM值3000。比赛模式在物理发车前调参；调试模式先STOP再调。默认目标为10，MOTOR_PID,100,20,0为起转初值，再按实测逐步整定。</div>
+            </div>
+
+            <div class="panel">
+                <h3>自动停车 · 圆环任务</h3>
+                <div class="info-line"><span>第1次模型任务</span><span id="modelTask1">--</span></div>
+                <div class="info-line"><span>第2次模型任务</span><span id="modelTask2">--</span></div>
+                <div class="info-line"><span>临时开关</span><span id="parkingEnabled">等待车端确认</span></div>
+                <div class="info-line"><span>执行状态</span><span id="parkingState">--</span></div>
+                <div class="button-row">
+                    <button class="btn-start" id="parkingOnBtn">启用停车</button>
+                    <button class="btn-stop" id="parkingOffBtn">关闭停车</button>
+                </div>
+                <div class="button-row">
+                    <button id="parkingQueryBtn">查询状态</button>
+                    <button id="parkingResetBtn">复位本轮</button>
+                </div>
+                <div class="hint">比赛模式只读；调试模式可临时启停。重启恢复默认，关闭不会解除完成或故障锁存。</div>
+                <div class="hint" id="parkingLastEvent">等待识别事件</div>
+                <a id="parkingSnapshotLink" target="_blank" rel="noopener" style="display:none">
+                    <img id="parkingSnapshot" alt="最近停车识别留图" style="width:100%;max-height:180px;object-fit:contain;margin-top:8px">
+                </a>
+                <div class="hint" id="parkingSnapshotInfo">事件留图最多每0.5秒一张，独立于普通图像存储开关。</div>
+            </div>
+
+            <div class="panel">
+                <h3>状态信息</h3>
+                <div class="info-line"><span>WS 连接</span><span id="wsStatus">未连接</span></div>
+                <div class="info-line"><span>心跳</span><span id="heartbeatStatus">未连接</span></div>
+                <div class="info-line"><span>最后接收</span><span id="lastReceived">--:--:--</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel log" id="statusLog"></div>
+</div>
+
+<script>
+    let ws = null;
+    let reconnectAttempts = 0;
+    const maxReconnectAttempts = 5;
+    let heartbeatTimer = null;
+    let lastHeartbeatTimestamp = null;
+    let imageCount = 0;
+    let lastImageTime = Date.now();
+    let imageStorageEnabled = false;
+    let raceRun = null;
+    function parseFields(text) {
+        return Object.fromEntries(String(text).split(';').slice(1).map(item => {
+            const i = item.indexOf('='); return [item.slice(0,i), item.slice(i+1)];
+        }));
+    }
+
+    const statusDot = document.getElementById('statusDot');
+    const connectionStatus = document.getElementById('connectionStatus');
+    const videoPlaceholder = document.getElementById('videoPlaceholder');
+    const imageElement = document.getElementById('image');
+    const actualFps = document.getElementById('actualFps');
+    const currentIndex = document.getElementById('currentIndex');
+    const commandInput = document.getElementById('commandInput');
+    const lastCommand = document.getElementById('lastCommand');
+    const statusLog = document.getElementById('statusLog');
+    const wsStatus = document.getElementById('wsStatus');
+    const heartbeatStatus = document.getElementById('heartbeatStatus');
+    const lastReceived = document.getElementById('lastReceived');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const storageToggle = document.getElementById('storageToggle');
+    const storageStatus = document.getElementById('storageStatus');
+
+    function setConnectionStatus(status, text) {
+        statusDot.className = 'status-dot ' + status;
+        connectionStatus.textContent = text;
+        wsStatus.textContent = text;
+    }
+
+    function addLog(message) {
+        const now = new Date().toLocaleTimeString();
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.textContent = `[${now}] ${message}`;
+        statusLog.appendChild(entry);
+        while (statusLog.childElementCount > 300) statusLog.firstElementChild.remove();
+        statusLog.scrollTop = statusLog.scrollHeight;
+        lastReceived.textContent = now;
+    }
+
+    function initWebSocket() {
+        const host = location.hostname || 'localhost';
+        ws = new WebSocket(`ws://${host}:${window.UPPER_WS_PORT || 3001}`);
+        setConnectionStatus('connecting', '连接中...');
+
+        ws.onopen = () => {
+            reconnectAttempts = 0;
+            setConnectionStatus('connected', '已连接');
+            addLog('WebSocket 已连接');
+            startHeartbeat();
+        };
+
+        ws.onmessage = (event) => {
+            let data = null;
+            try {
+                data = JSON.parse(event.data);
+            } catch (error) {
+                addLog('无法解析服务器消息');
+                return;
+            }
+
+            if (data.type === 'new_image') {
+                if (data.image) {
+                    const bytes = new Uint8Array(data.image.data);
+                    const blob = new Blob([bytes], { type: 'image/jpeg' });
+                    const previousUrl = imageElement.src;
+                    imageElement.src = URL.createObjectURL(blob);
+                    if (previousUrl.startsWith('blob:')) URL.revokeObjectURL(previousUrl);
+                    imageElement.style.display = 'block';
+                    videoPlaceholder.style.display = 'none';
+                }
+                if (data.idx !== -1 && data.idx !== undefined) {
+                    currentIndex.textContent = data.idx;
+                }
+                imageCount++;
+            } else if (data.type === 'command_ack') {
+                addLog(`指令已发送: ${data.data}`);
+                lastCommand.textContent = `已发送: ${data.data}`;
+            } else if (data.type === 'vehicle_message') {
+                if (String(data.message).startsWith('RACE_STATUS;')) {
+                    const s = parseFields(data.message), competition = s.competition === '1';
+                    document.getElementById('raceMode').textContent = competition ? '比赛 · 物理按键发车' : '调试';
+                    document.getElementById('raceImages').textContent = s.model_enabled === '0' ? '模型功能关闭' :
+                        s.model_images_ready === '1' ? '图1、图2已就绪' : '等待接收图1、图2';
+                    for (const id of ['startBtn','stopBtn','parkingOnBtn','parkingOffBtn','parkingResetBtn'])
+                        document.getElementById(id).disabled = competition;
+                    if (raceRun !== s.run_id) {
+                        for (const id of ['modelTask1','modelTask2']) document.getElementById(id).textContent = '--';
+                        raceRun = s.run_id;
+                    }
+                } else if (String(data.message).startsWith('MODEL_EVENT;')) {
+                    const s = parseFields(data.message);
+                    if (s.stale !== '1' && (s.ring === '1' || s.ring === '2'))
+                        document.getElementById('modelTask'+s.ring).textContent = s.ok === '1' ?
+                            `${s.label} · ${(Number(s.confidence)*100).toFixed(1)}% · ${s.elapsed_ms}ms` : '识别失败，检查车端日志';
+                    addLog(`车端: ${data.message}`);
+                } else if (String(data.message).startsWith('MOTOR_STATUS;')) {
+                    const s = Object.fromEntries(data.message.split(';').slice(1).map(item => {
+                        const i = item.indexOf('='); return [item.slice(0,i), item.slice(i+1)];
+                    }));
+                    const roads = { ACQUIRE:'识别不足', STRAIGHT:'直道', CURVE:'普通弯', SHARP:'急弯', SPECIAL:'特殊元素', STOP:'停止' };
+                    document.getElementById('motorMode').textContent = s.closed_loop === '1' ? '编码器速度闭环 · 原始单位' : 'PWM开环';
+                    document.getElementById('motorBase').textContent = `${roads[s.road] || s.road} / ${s.base_speed}`;
+                    document.getElementById('motorTargets').textContent = `${s.left_target} / ${s.right_target}`;
+                    document.getElementById('motorFeedback').textContent = `${s.left_speed} / ${s.right_speed}`;
+                    document.getElementById('motorPwm').textContent = `${s.pwm_l} / ${s.pwm_r}`;
+                    const faults = {
+                        none:'未触发', encoder_reverse_left:'左轮反馈反向', encoder_reverse_right:'右轮反馈反向',
+                        encoder_overspeed_left:'左轮反馈超速', encoder_overspeed_right:'右轮反馈超速',
+                        encoder_no_motion_left:'左轮有输出但无速度', encoder_no_motion_right:'右轮有输出但无速度',
+                    };
+                    document.getElementById('motorFault').textContent = faults[s.fault] || s.fault || '--';
+                    document.getElementById('motorPid').textContent = `${s.kp}, ${s.ki}, ${s.kd}`;
+                } else addLog(`车端: ${data.message}`);
+            } else if (data.type === 'parking_status') {
+                const s = data.status;
+                document.getElementById('parkingEnabled').textContent = !s ? '车端未连接 / 未确认' :
+                    s.compiled === '0' ? '编译宏已关闭' : s.enabled === '1' ? '已启用' : '已关闭';
+                const states = { IDLE:'待发车', DRIVING:'巡线', RING_STOPPING:'圆环滑行等待',
+                    RING_HOLD:'圆环停车/模型识别', RING_RESUME:'恢复巡线', FINISH_APPROACH:'终点接近',
+                    FINISH_STOPPING:'终点停车等待', FINISHED:'本轮完成', FAULT:'故障停车' };
+                document.getElementById('parkingState').textContent = s ? `${states[s.state] || s.state || '--'} · 圆环 ${s.rings || 0}` : '--';
+                if (s) document.getElementById('parkingLastEvent').textContent =
+                    `${s.label || s.event} · 车端 ${s.timestamp_ms || '--'}ms · 帧 ${s.frame_id || '--'} · ${s.reason || ''}`;
+            } else if (data.type === 'parking_snapshot') {
+                const link = document.getElementById('parkingSnapshotLink');
+                const base = location.protocol === 'file:' ? 'http://localhost:8080' : location.origin;
+                const url = base + data.image_url;
+                link.href = url; link.style.display = 'block';
+                document.getElementById('parkingSnapshot').src = url;
+                document.getElementById('parkingSnapshotInfo').textContent =
+                    `${data.label || data.event} · 拍摄 ${data.capture_ms}ms · 帧 ${data.frame_id} · 接收 ${data.host_received_at}`;
+                addLog(`已留图: ${data.image} · ${data.label || data.event}`);
+            } else if (data.type === 'status_info') {
+                addLog(`状态: ${data.message}`);
+            } else if (data.type === 'heartbeat_response') {
+                lastHeartbeatTimestamp = data.timestamp;
+                if (data.status === true) {
+                    heartbeatStatus.textContent = '已连接';
+                    heartbeatStatus.style.color = '#a6e3a1';
+                } else {
+                    heartbeatStatus.textContent = '车端未连接';
+                    heartbeatStatus.style.color = '#f38ba8';
+                    clearMotorStatus();
+                }
+            } else if (data.type === 'image_storage_state') {
+                imageStorageEnabled = (data.enabled === true);
+                storageToggle.checked = imageStorageEnabled;
+                storageStatus.textContent = imageStorageEnabled ? '开启' : '关闭';
+            }
+        };
+
+        ws.onclose = () => {
+            clearMotorStatus();
+            setConnectionStatus('', '已断开');
+            heartbeatStatus.textContent = '未连接';
+            heartbeatStatus.style.color = '#cdd6f4';
+            stopHeartbeat();
+            if (reconnectAttempts < maxReconnectAttempts) {
+                reconnectAttempts++;
+                addLog(`尝试重连 (${reconnectAttempts}/${maxReconnectAttempts})...`);
+                setTimeout(initWebSocket, 2000);
+            }
+        };
+
+        ws.onerror = () => {
+            setConnectionStatus('', '连接错误');
+            addLog('WebSocket 连接错误');
+        };
+    }
+
+    function startHeartbeat() {
+        stopHeartbeat();
+        heartbeatTimer = setInterval(() => {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                const timestamp = Date.now();
+                ws.send(JSON.stringify({ type: 'heartbeat', timestamp }));
+                lastHeartbeatTimestamp = timestamp;
+            }
+        }, 1000);
+    }
+
+    function clearMotorStatus() {
+        for (const id of ['motorMode','motorBase','motorTargets','motorFeedback','motorPwm','motorPid','motorFault']) {
+            document.getElementById(id).textContent = '--';
+        }
+        document.getElementById('raceMode').textContent = '等待车端确认';
+        document.getElementById('raceImages').textContent = '--';
+        for (const id of ['startBtn','stopBtn','parkingOnBtn','parkingOffBtn','parkingResetBtn'])
+            document.getElementById(id).disabled = true;
+    }
+
+    function stopHeartbeat() {
+        if (heartbeatTimer) {
+            clearInterval(heartbeatTimer);
+            heartbeatTimer = null;
+        }
+    }
+
+    function sendCommand(command) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+            addLog('WebSocket 未连接，无法发送指令');
+            return false;
+        }
+        const text = String(command || '').trim();
+        if (!text) {
+            addLog('指令为空');
+            return false;
+        }
+        ws.send(JSON.stringify({ type: 'command', data: text }));
+        lastCommand.textContent = `已发送: ${text}`;
+        addLog(`发送指令: ${text}`);
+        return true;
+    }
+
+    document.getElementById('sendCommandBtn').addEventListener('click', () => {
+        sendCommand(commandInput.value);
+    });
+
+    commandInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+            event.preventDefault();
+            sendCommand(commandInput.value);
+        }
+    });
+
+    startBtn.addEventListener('click', () => {
+        sendCommand('START');
+    });
+
+    stopBtn.addEventListener('click', () => {
+        sendCommand('STOP');
+    });
+    document.getElementById('parkingOnBtn').addEventListener('click', () => sendCommand('PARKING,1'));
+    document.getElementById('parkingOffBtn').addEventListener('click', () => sendCommand('PARKING,0'));
+    document.getElementById('parkingQueryBtn').addEventListener('click', () => sendCommand('PARKING_STATUS'));
+    document.getElementById('parkingResetBtn').addEventListener('click', () => sendCommand('PARKING_RESET'));
+    document.getElementById('motorQueryBtn').addEventListener('click', () => sendCommand('MOTOR_STATUS'));
+
+    storageToggle.addEventListener('change', () => {
+        const enabled = storageToggle.checked;
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+            storageToggle.checked = !enabled;
+            addLog('WebSocket 未连接，无法设置图像存储');
+            return;
+        }
+        imageStorageEnabled = (enabled === true);
+        storageStatus.textContent = enabled ? '开启' : '关闭';
+        ws.send(JSON.stringify({ type: 'set_image_storage', enabled }));
+        addLog(`图像存储: ${enabled ? '开启' : '关闭'}`);
+    });
+
+
+
+    setInterval(() => {
+        const now = Date.now();
+        const elapsed = (now - lastImageTime) / 1000;
+        if (elapsed >= 1) {
+            actualFps.textContent = `${Math.round(imageCount / elapsed)} fps`;
+            imageCount = 0;
+            lastImageTime = now;
+        }
+    }, 1000);
+
+    initWebSocket();
+</script>
+</body>
+</html>

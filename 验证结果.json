@@ -1,0 +1,158 @@
+{
+  "scope": "Round 2 vision, control and local inference; no vehicle deployment",
+  "host_tests": {
+    "legacy_parking_encoder": "PASS",
+    "round2_parking_control_obstacle_model_async": "PASS",
+    "upper_computer_node_tests": 4,
+    "recorded_image_replay_frames": 103,
+    "new_obstacle_false_triggers_on_replay": 0
+  },
+  "model_metrics": {
+    "architecture": "MobileNetV3SmallFeatures+Linear3",
+    "labels": [
+      "武器",
+      "物资",
+      "交通工具"
+    ],
+    "input_size": [
+      1,
+      3,
+      64,
+      64
+    ],
+    "pretrained": true,
+    "split_counts": {
+      "val": 30,
+      "test": 30,
+      "train": 244
+    },
+    "seed": 42,
+    "epochs": 35,
+    "seconds": 9.302518606185913,
+    "validation": {
+      "count": 30,
+      "accuracy": 0.9666666666666667,
+      "loss": 0.1350593407948812,
+      "confusion": [
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "test": {
+      "count": 30,
+      "accuracy": 0.9333333333333333,
+      "loss": 0.18760703404744467,
+      "confusion": [
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "evaluation_note": "Official-source stratified holdout; no claim of unseen race accuracy."
+  },
+  "model_conversion": {
+    "images": 304,
+    "argmax_agreement": 1.0,
+    "max_abs_error_ncnn": 0.0002105236053466797,
+    "max_abs_error_onnx": 5.364418029785156e-05,
+    "host_ncnn_mean_ms": 210.4781838815824,
+    "note": "Windows host measurement, not Loongson board latency",
+    "splits": {
+      "train": {
+        "count": 244,
+        "accuracy": 1.0,
+        "confusion": [
+          [
+            84,
+            0,
+            0
+          ],
+          [
+            0,
+            84,
+            0
+          ],
+          [
+            0,
+            0,
+            76
+          ]
+        ]
+      },
+      "val": {
+        "count": 30,
+        "accuracy": 0.9666666666666667,
+        "confusion": [
+          [
+            9,
+            1,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "test": {
+        "count": 30,
+        "accuracy": 0.9333333333333333,
+        "confusion": [
+          [
+            8,
+            1,
+            1
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  "remaining_on_car_validation": [
+    "Loongson full build/link and loading against board NCNN library",
+    "encoder feedback returns zero after wheels stop",
+    "actual obstacle clearance and steering transition",
+    "ring and finish stopping positions"
+  ],
+  "buzzer": "Category-to-beep count is logged; no buzzer hardware driver per requested scope"
+}

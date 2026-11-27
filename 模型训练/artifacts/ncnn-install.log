@@ -1,0 +1,9 @@
+Collecting ncnn
+  Downloading ncnn-1.0.20261020-cp313-cp313-win_amd64.whl.metadata (30 kB)
+Downloading ncnn-1.0.20261020-cp313-cp313-win_amd64.whl (7.1 MB)
+   ---------------------------------------- 7.1/7.1 MB 1.8 MB/s  0:00:04
+Installing collected packages: ncnn
+Successfully installed ncnn-1.0.20261020
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip

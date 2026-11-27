@@ -1,0 +1,3 @@
+/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles/rebuild_cache.dir
+/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles/edit_cache.dir
+/home/smartcar/校内赛图像控制代码-new/build/CMakeFiles/project.dir
