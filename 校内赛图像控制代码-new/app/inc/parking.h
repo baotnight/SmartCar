@@ -55,7 +55,9 @@ public:
     bool Start(uint64_t now_ms);
     void Update(uint64_t now_ms, const ParkingVision &vision);
     void SetEnabled(bool enabled, uint64_t now_ms);
-    void SetWheelSpeeds(int left, int right) { left_speed_=left;right_speed_=right; }
+    void SetWheelSpeeds(int left, int right, bool valid = true) {
+        left_speed_=left;right_speed_=right;wheel_feedback_valid_=valid;
+    }
     void CompleteModelTask(unsigned run, unsigned ring, bool success, uint64_t now_ms);
     void Report(uint64_t now_ms, const char *event, const char *reason = "");
     bool PopEvent(ParkingEvent *);
@@ -77,6 +79,7 @@ private:
     unsigned ring_count_ = 0;
     unsigned run_id_ = 1;
     bool model_done_ = false;
+    bool wheel_feedback_valid_ = true;
     int left_speed_ = 0, right_speed_ = 0;
     uint64_t stationary_since_ms_ = 0;
     ParkingEvent events_[64];

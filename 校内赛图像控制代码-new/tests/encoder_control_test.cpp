@@ -1,4 +1,4 @@
-﻿#include "control.h"
+#include "control.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -11,6 +11,7 @@ static uint64_t now_ms=1000;
 static uint64_t frame_id=0;
 #endif
 static int left_pwm=0,right_pwm=0,left_speed=0,right_speed=0,updates=0;
+static bool invalid_left=false;
 static int center=IMAGE_CENTER_X;
 static bool ring=false;
 static std::string reply;
@@ -18,6 +19,8 @@ uint64_t Parking_MonotonicMs() { return now_ms; }
 void Encoder_Update() { ++updates; }
 int Encoder_GetLeftSpeed() { return left_speed; }
 int Encoder_GetRightSpeed() { return right_speed; }
+double Encoder_GetLeftRaw() { return invalid_left ? 666.667 : left_speed / ENCODER_LEFT_SPEED_SCALE; }
+double Encoder_GetRightRaw() { return right_speed / ENCODER_RIGHT_SPEED_SCALE; }
 void Motor_Stop() { left_pwm=right_pwm=0; }
 void Motor_SetPwm(int l,int r) { left_pwm=l;right_pwm=r; }
 void Servo_SetPulse(unsigned int) {}
@@ -48,7 +51,7 @@ static void Command(const char *text, bool accepted=true) {
     Tick();
 }
 static void Init() {
-    center=IMAGE_CENTER_X;ring=false;left_speed=right_speed=0;
+    center=IMAGE_CENTER_X;ring=false;left_speed=right_speed=0;invalid_left=false;
     Control_Init();Control_SetServoPid(0,0,0);Tick(40);
 }
 static void Start() {
@@ -65,6 +68,7 @@ static void Stop() { Control_SetRunState(0);Tick();CHECK(left_pwm==0 && right_pw
 int main() {
     Init();CHECK(Status().base_speed==CONTROL_SPEED_DEFAULT);
     Command("MOTOR_BASE,3000",false);CHECK(Status().base_speed==CONTROL_SPEED_DEFAULT);
+    Command("MOTOR_BASE,1",false);CHECK(Status().base_speed==CONTROL_SPEED_DEFAULT);
     Command("MOTOR_BASE,nan",false);Command("MOTOR_BASE,-1",false);
     Command("MOTOR_BASE,10junk",false);Command("MOTOR_PID,20,nan,0",false);
     Command("MOTOR_PID,-1,0,0",false);
@@ -79,7 +83,7 @@ int main() {
 #else
     Tick(200);
 #endif
-    left_speed=right_speed=1; // 正常测速场景在启动后收到正向反馈。
+    left_speed=right_speed=10; // 正常测速场景在启动后收到正向反馈。
     Tick(1500);CHECK(Control_IsRunning());
     CHECK(std::fabs(Status().target_speed-20)<0.05f);
     CHECK(left_pwm*MOTOR_CLOSED_LOOP_LEFT_POLARITY>0 &&
@@ -87,12 +91,12 @@ int main() {
     CHECK(updates>0);
     Command("MOTOR_BASE,30",false);CHECK(Status().base_speed==20);
     Command("MOTOR_PID,50,0,0",false);CHECK(Status().motor_kp==20);
-    left_speed=right_speed=10;Tick(5);const int loaded_pwm=Status().left_pwm;
-    left_speed=right_speed=25;Tick(5);CHECK(Status().left_pwm<loaded_pwm);
+    const int loaded_pwm=Status().left_pwm;
+    left_speed=right_speed=25;Tick(10);CHECK(Status().left_pwm<loaded_pwm);
     CHECK(Status().left_pwm>=0 && Status().right_pwm>=0);
     Command("MOTOR_STATUS");CHECK(reply.find("closed_loop=1")!=std::string::npos);
     CHECK(reply.find("left_speed=25")!=std::string::npos);
-    left_speed=right_speed=0;
+    left_speed=right_speed=13;
     center=90;Tick(300);CHECK(std::fabs(Status().speed_goal-16)<0.05f);
     center=115;Tick(300);CHECK(std::fabs(Status().speed_goal-13)<0.05f);
     CHECK(std::abs(left_pwm)<=CONTROL_MOTOR_PWM_LIMIT);
@@ -102,53 +106,115 @@ int main() {
 #endif
     Stop();CHECK(Status().target_speed==0 && Status().left_pwm==0);
     // STOP清除PID累加输出，重新启动必须从低输出逐步爬升，而不是直接顶到限幅。
-    center=IMAGE_CENTER_X;ring=false;Command("MOTOR_PID,20,0,0");Start();Tick(200);
+    center=IMAGE_CENTER_X;ring=false;Command("MOTOR_PID,20,0,0");Start();
     const int early_pwm=Status().left_pwm;Tick(600);
-    // 起转阶段输出被起转补偿钉在 START_PWM 附近，继续变大不是必须的；关键是不要直接顶到限幅。
-    CHECK(early_pwm>0 && early_pwm<=CONTROL_MOTOR_START_PWM+1);
-    CHECK(Status().left_pwm<=CONTROL_MOTOR_PWM_LIMIT);
+    CHECK(early_pwm>0 && early_pwm<CONTROL_MOTOR_PWM_LIMIT);
+    CHECK(Status().left_pwm>early_pwm && Status().left_pwm<=CONTROL_MOTOR_PWM_LIMIT);
     Stop();
     Command("MOTOR_BASE,0");Start();Tick(200);CHECK(left_pwm==0 && right_pwm==0);Stop();
 #if PARKING_ENABLE
-    Init();Command("MOTOR_BASE,20");Start();Tick(1100);
+    Init();Command("MOTOR_BASE,20");Start();left_speed=right_speed=10;Tick(1100);
     ring=true;Tick(80);CHECK(Control_IsRunning() && left_pwm==0 && right_pwm==0);
     CHECK(Status().left_target==0);
     ring=false;Tick(1400);CHECK(Control_IsRunning() && Status().left_pwm>0);
     Stop();Command("PARKING,0");Tick(1500);CHECK(left_pwm==0 && right_pwm==0);
 #endif
 
-    Init();Command("MOTOR_BASE,1");Start();Tick(CONTROL_MOTOR_STALL_TIMEOUT_MS+100);
+    Init();Command("MOTOR_BASE,20");Start();Tick(CONTROL_MOTOR_STALL_TIMEOUT_MS+500);
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
     CHECK(std::strcmp(Status().motor_fault,"encoder_no_motion_left")==0);
-    left_speed=right_speed=1;Control_SetRunState(1);Tick(2200);
-#if PARKING_ENABLE
-    // 无速度反馈是可恢复故障：发车路径清除锁存并重试起转。
-    CHECK(Control_IsRunning());
-    CHECK(std::strcmp(Status().motor_fault,"none")==0);
-#else
-    // 没有停车状态机时，故障只能靠重新初始化清除。
+    left_speed=right_speed=10;Control_SetRunState(1);Tick(2200);
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
-#endif
+    CHECK(std::strcmp(Status().motor_fault,"encoder_no_motion_left")==0);
 #if PARKING_ENABLE
     Command("PARKING_RESET");CHECK(std::strcmp(Status().motor_fault,"none")==0);
+    Start();
+    Control_SetRunState(0);Control_SetRunState(1);Tick(2200);
+    CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
+    Start();CHECK(Control_IsRunning());
 #endif
 
     Init();Command("MOTOR_BASE,30");Start();
-    left_speed=right_speed=10;Tick(120);   // 先让按轮自校准学成 +1
-    left_speed=right_speed=-10;Tick(300);  // 学习后再反向：真正的反馈反向故障
+    left_speed=right_speed=10;Tick(350);   // 正常前进
+    left_speed=right_speed=-10;Tick(300);  // 明显反向：真正的反馈反向故障
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
     Command("MOTOR_STATUS");CHECK(reply.find("fault=encoder_reverse_left")!=std::string::npos);
 
-    Init();Command("MOTOR_BASE,1");Start();
-    left_speed=30;Tick(300); // 超速确认需要150ms，故等300ms。
+    Init();Command("MOTOR_BASE,35");Start();
+    left_speed=right_speed=20;Tick(900);
+    left_speed=-10;Tick(10);CHECK(left_pwm==0 && right_pwm==0);
+    left_speed=0;Tick(100);left_speed=20;Tick(160);
+    CHECK(Control_IsRunning() && std::strcmp(Status().motor_fault,"none")==0);
+    left_speed=3;Tick(CONTROL_MOTOR_LOST_MOTION_MS+50);
+    CHECK(!Control_IsRunning() && std::strcmp(Status().motor_fault,"encoder_no_motion_left")==0);
+
+    Init();Command("MOTOR_BASE,20");Start();
+    left_speed=right_speed=20;Tick(700);
+    const auto before_overspeed=Status();
+    right_speed=34;Tick(10); // 单轮略超 32 的门槛，持续两个控制周期。
+    CHECK(Status().left_pwm>=before_overspeed.left_pwm-2);
+    CHECK(Status().right_pwm>0 && Status().right_pwm<before_overspeed.right_pwm);
+    right_speed=20;Tick(300);
+    CHECK(Control_IsRunning() && std::strcmp(Status().motor_fault,"none")==0);
+    CHECK(Status().right_pwm>=before_overspeed.right_pwm-2);
+
+    right_speed=34;Tick(CONTROL_MOTOR_OVERSPEED_CONFIRM_MS-10);
+    CHECK(Control_IsRunning() && Status().left_pwm>=before_overspeed.left_pwm-2);
+    CHECK(Status().right_pwm<before_overspeed.right_pwm);
+    Tick(25);
+    CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
+    CHECK(std::strcmp(Status().motor_fault,"encoder_overspeed_right")==0);
+
+    Init();Command("MOTOR_BASE,20");Start();
+    left_speed=right_speed=10;Tick(350);
+    left_speed=55;Tick(10);CHECK(left_pwm==0 && right_pwm==0);
     CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
     CHECK(std::strcmp(Status().motor_fault,"encoder_overspeed_left")==0);
 
-    Init();Command("MOTOR_PID,100000,0,0");Command("MOTOR_BASE,20");
+    Init();CHECK(Status().base_speed==70);
+    Start();left_speed=20;Tick(400);
+    CHECK(Status().road_mode==CONTROL_ROAD_STRAIGHT);
+    CHECK(!Status().left_start_assist && Status().right_start_assist);
+    CHECK(Status().target_speed<=CONTROL_SPEED_CURVE_MAX);
+    right_speed=8;
+    for(int waited=0;Status().right_start_assist && waited<100;waited+=5) Tick();
+    const auto just_started=Status();
+    CHECK(!just_started.right_start_assist && just_started.target_speed<=CONTROL_SPEED_CURVE_MAX);
+    Tick();
+    CHECK(Status().target_speed==70 && Status().left_target==70 && Status().right_target==70);
+    const float fast_pwm_step=CONTROL_MOTOR_FAST_STRAIGHT_PWM_RISE_PER_SECOND*CONTROL_PERIOD_MS/1000.0f;
+    CHECK(std::abs(Status().left_pwm-just_started.left_pwm-fast_pwm_step)<=1);
+    CHECK(std::abs(Status().right_pwm-just_started.right_pwm-fast_pwm_step)<=1);
+
+    Init();Command("MOTOR_BASE,100",false);
+    Command("MOTOR_STATUS");CHECK(reply.find("speed_max=70;pwm_max=2000")!=std::string::npos);
+    center=90;Start();left_speed=right_speed=30;Tick(1800);
+    CHECK(Status().road_mode==CONTROL_ROAD_CURVE && Status().speed_goal==CONTROL_SPEED_CURVE_MAX);
+    CHECK(std::fabs(Status().target_speed-CONTROL_SPEED_CURVE_MAX)<0.05f);
+    center=IMAGE_CENTER_X;
+    for(int waited=0;Status().road_mode!=CONTROL_ROAD_STRAIGHT && waited<1000;waited+=5) Tick();
+    CHECK(Status().road_mode==CONTROL_ROAD_STRAIGHT && Status().target_speed==70);
+    Tick(100);CHECK(Status().left_pwm>1550 && Status().right_pwm>1550 && Control_IsRunning());
+    center=115;Tick(650);
+    CHECK(Status().road_mode==CONTROL_ROAD_SHARP && Status().speed_goal==CONTROL_SPEED_SHARP_MAX);
+    CHECK(std::fabs(Status().target_speed-CONTROL_SPEED_SHARP_MAX)<0.05f);
+
+    Init();Command("MOTOR_PID,20,10,0.2");Command("MOTOR_BASE,20");
     Start();const int pwm_before=Status().left_pwm;
     const float max_rise=std::max(CONTROL_MOTOR_START_PWM_RISE_PER_SECOND,
                                   CONTROL_MOTOR_PWM_RISE_PER_SECOND);
     Tick();CHECK(Status().left_pwm-pwm_before<=max_rise*CONTROL_PERIOD_MS/1000.0f+1);
+    invalid_left=true;Tick();CHECK(left_pwm==0 && right_pwm==0);
+    Tick(200);CHECK(std::strcmp(Status().motor_fault,"encoder_invalid_left")==0);
+
+    Init();invalid_left=true;Start();Tick(450);
+    CHECK(Control_IsRunning() && Status().left_pwm>0 && Status().left_pwm<CONTROL_MOTOR_PWM_LIMIT);
+    invalid_left=false;left_speed=right_speed=20;Tick(850);
+    CHECK(Control_IsRunning() && !Status().left_start_assist);
+
+    Init();invalid_left=true;Start();Tick(CONTROL_MOTOR_STALL_TIMEOUT_MS+500);
+    CHECK(!Control_IsRunning() && left_pwm==0 && right_pwm==0);
+    CHECK(std::strcmp(Status().motor_fault,"encoder_invalid_left")==0);
     std::puts("PASS: encoder closed loop, feedback response, speed scheduling, commands, STOP and parking");
     std::puts("PASS: reverse, overspeed and no-motion feedback stop both motors and latch; PWM rise is bounded");
 }

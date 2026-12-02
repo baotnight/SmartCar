@@ -214,7 +214,7 @@ int main(void)
     }
     Control_SetServoPid(6, 0, 2);  // 设置舵机 PID
 #if MOTOR_CLOSED_LOOP
-    Control_SetMotorBaseSpeed(CONTROL_SPEED_DEFAULT); // 默认0，等待上位机设置编码器速度目标。
+    Control_SetMotorBaseSpeed(CONTROL_SPEED_DEFAULT);
 #else
     Control_SetMotorBasePwm(2000);
 #endif

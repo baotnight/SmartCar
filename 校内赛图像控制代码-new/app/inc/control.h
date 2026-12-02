@@ -1,4 +1,4 @@
-﻿#ifndef APP_CONTROL_H
+#ifndef APP_CONTROL_H
 #define APP_CONTROL_H
 
 #include <stdint.h>
@@ -9,7 +9,7 @@
 
 /* 转向与动力调度在control.cpp/.h实现；下面三个开关支持编译时-D覆盖。
  * 开环默认MOTOR_BASE=2000：直道2000，普通弯1600，急弯/信息不足1300，特殊元素1400。
- * 编码器闭环默认MOTOR_BASE=10：低速即可验证起转，发车前仍可用MOTOR_BASE修改。
+ * 编码器闭环默认MOTOR_BASE=70，两轮起转且确认直道后直接使用直道目标。
  * 所有档位先渐变，最后乘停车恢复比例；速度闭环使用同一档位比例。
  * 转向为视觉反馈两阶段修正，没有舵机实际角度传感器。 */
 #ifndef CONTROL_TWO_STAGE_STEERING_ENABLE
@@ -51,59 +51,53 @@
 #define CONTROL_CURVE_EXIT_SCORE          4.0f
 #define CONTROL_SHARP_ENTER_SCORE        20.0f
 
-// 闭环目标使用Encoder_Get*Speed的原始单位，不是PWM，也不是m/s。
-// 实测（2026-11-27 开环）：pwm≈1300~1600 时地面速度约 26~40，低于约1100基本停转，
-// 所以目标必须落在 25~40 的“可持续区”；默认 30，首次试车不要沿用原PWM值2500/3000。
+// 闭环目标使用带倍率的编码器速度单位。基础速度为 0（停机）或 20~70。
 #ifndef CONTROL_SPEED_DEFAULT
-#define CONTROL_SPEED_DEFAULT            40
+#define CONTROL_SPEED_DEFAULT            70
 #endif
-#define CONTROL_SPEED_MAX               100
-#define CONTROL_SPEED_ACCEL_PER_SECOND  20.0f
-#define CONTROL_SPEED_DECEL_PER_SECOND  80.0f
+#define CONTROL_SPEED_MIN                20
+#define CONTROL_SPEED_MAX                70
+#define CONTROL_SPEED_ACCEL_PER_SECOND  28.0f
+#define CONTROL_SPEED_FAST_STRAIGHT_CONFIRM_MS 90
+#define CONTROL_SPEED_DECEL_PER_SECOND  60.0f
+#define CONTROL_SPEED_CURVE_MAX          45.0f
+#define CONTROL_SPEED_SHARP_MAX          38.0f
+#define CONTROL_SPEED_SPECIAL_MAX        42.0f
+#define CONTROL_SPEED_OBSTACLE_MAX       30.0f
 #ifndef CONTROL_ADAPTIVE_SPEED_ENABLE
 #define CONTROL_ADAPTIVE_SPEED_ENABLE     1
 #endif
-// 实测开环：1100~1300 之间速度从 ~6 跳到 ~30（静摩擦+齿轮箱死区），1300 以上只有缓慢变化。
-// 因此增益不能大：在陡峭段 loop gain = KP × d(speed)/d(PWM) 很容易 >1 而振荡。
-#define CONTROL_MOTOR_KP                 10.0f
-#define CONTROL_MOTOR_KI                  4.0f
+// 左右轮的实测 PWM 前馈在 control.cpp。闭环反馈只补偿负载和左右轮差异。
+#define CONTROL_MOTOR_KP                  5.0f
+#define CONTROL_MOTOR_KI                  3.0f
 #define CONTROL_MOTOR_KD                  0.0f
-#define CONTROL_MOTOR_GAIN_MAX       100000.0f
-#define CONTROL_MOTOR_PWM_LIMIT       4000.0f
-// 积分项单独贡献的最大PWM限幅，防止纯积分项吃满输出导致超调和积分饱和。
-#define CONTROL_MOTOR_INTEGRAL_PWM_LIMIT 2000.0f
-// 速度前馈按实测对象做一阶反模型：pwm ≈ 700 + 14×v（回放 tools/build_plant_map.py 生成的对象曲线得到）。
-// 固定前馈在“低速目标”下必然偏离工作点，改成随目标变化，PID 只做微调。
-#ifndef CONTROL_MOTOR_FF_BASE_PWM
-#define CONTROL_MOTOR_FF_BASE_PWM      700.0f
-#endif
-#ifndef CONTROL_MOTOR_FF_PWM_PER_SPEED
-#define CONTROL_MOTOR_FF_PWM_PER_SPEED  14.0f
-#endif
-// 起转补偿：起转瞬间至少给到该值（略高于实测门槛），达到确认速度后立即退出。
-#define CONTROL_MOTOR_START_PWM        1800.0f
-#define CONTROL_MOTOR_START_CONFIRM_MS    40
-#define CONTROL_MOTOR_START_CONFIRM_RATIO 0.70f
-#define CONTROL_MOTOR_START_RESTART_MS   100
-#define CONTROL_MOTOR_START_LOW_RATIO    0.25f
-// 左右速度均使用编码器原始单位。实测零点噪声 σ≈2.3 个速度单位，堵转下限取 3σ。
-#define CONTROL_MOTOR_STALL_TIMEOUT_MS  2000
-#define CONTROL_MOTOR_STALL_MIN_SPEED    3.0f
-#define CONTROL_MOTOR_STALL_TARGET_RATIO 0.20f
-#define CONTROL_MOTOR_REVERSE_CONFIRM_MS 100
-#define CONTROL_MOTOR_REVERSE_MIN_PWM   200.0f
-#define CONTROL_MOTOR_OVERSPEED_CONFIRM_MS 150
-#define CONTROL_MOTOR_OVERSPEED_MARGIN      5.0f
-#define CONTROL_MOTOR_OVERSPEED_RATIO       3.0f
-#define CONTROL_MOTOR_START_PWM_RISE_PER_SECOND 6000.0f
-#define CONTROL_MOTOR_PWM_RISE_PER_SECOND 2000.0f
-// 反馈符号自校准：正输出必须对应正反馈。未标定时按“连续 N 拍两轮同号”定一次符号，
-// 标定后若再出现反向则按真实故障停机。这样换线/接反也不会把闭环变成正反馈。
-#ifndef CONTROL_MOTOR_SIGN_AUTOCAL
-#define CONTROL_MOTOR_SIGN_AUTOCAL        1
-#endif
-#define CONTROL_MOTOR_SIGN_VOTE_TICKS     3   // 连续 3 拍（15ms）同号才认定
-#define CONTROL_MOTOR_SIGN_MIN_SPEED      3   // 参与判定的最小速度幅值（速度单位）
+#define CONTROL_MOTOR_KP_MAX             20.0f
+#define CONTROL_MOTOR_KI_MAX             10.0f
+#define CONTROL_MOTOR_KD_MAX              0.2f
+#define CONTROL_MOTOR_PWM_LIMIT         2000
+#define CONTROL_MOTOR_INTEGRAL_PWM_LIMIT 100.0f
+#define CONTROL_MOTOR_START_MIN_TARGET    8.0f
+#define CONTROL_MOTOR_START_MIN_SPEED     6
+#define CONTROL_MOTOR_START_CONFIRM_MS   30
+#define CONTROL_MOTOR_STALL_TIMEOUT_MS 1100
+#define CONTROL_MOTOR_LOST_MOTION_MS     450
+#define CONTROL_MOTOR_STALL_MIN_PWM     950
+#define CONTROL_MOTOR_STALL_MIN_SPEED     3
+#define CONTROL_MOTOR_STALL_TARGET_RATIO  0.20f
+#define CONTROL_MOTOR_INVALID_CONFIRM_MS 120
+#define CONTROL_MOTOR_REVERSE_CONFIRM_MS 120
+#define CONTROL_MOTOR_REVERSE_RETRY_MS   900
+#define CONTROL_MOTOR_REVERSE_MIN_PWM    500
+#define CONTROL_MOTOR_REVERSE_MIN_SPEED    6
+#define CONTROL_MOTOR_OVERSPEED_CONFIRM_MS 250
+#define CONTROL_MOTOR_OVERSPEED_MARGIN     12.0f
+#define CONTROL_MOTOR_OVERSPEED_RATIO      1.45f
+#define CONTROL_MOTOR_OVERSPEED_FLOOR     32.0f
+#define CONTROL_MOTOR_OVERSPEED_HARD_MARGIN 12.0f
+#define CONTROL_MOTOR_OVERSPEED_PWM_FALL_PER_SECOND 1800.0f
+#define CONTROL_MOTOR_START_PWM_RISE_PER_SECOND 3000.0f
+#define CONTROL_MOTOR_PWM_RISE_PER_SECOND       1600.0f
+#define CONTROL_MOTOR_FAST_STRAIGHT_PWM_RISE_PER_SECOND 6000.0f
 
 enum ControlRoadMode {
     CONTROL_ROAD_ACQUIRE, CONTROL_ROAD_STRAIGHT, CONTROL_ROAD_CURVE,

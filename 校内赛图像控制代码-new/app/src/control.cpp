@@ -1,4 +1,4 @@
-﻿#include "control.h"
+#include "control.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -56,21 +56,18 @@ static float g_ramped_speed=0,g_speed_goal=0,g_applied_speed=0;
 static float g_left_target=0,g_right_target=0;
 // 由控制线程更新。故障保持到复位，轮速恢复后也不会自行启动。
 static const char *g_motor_fault = nullptr;
-static uint64_t g_left_stall_since_ms = 0, g_right_stall_since_ms = 0;
-static uint64_t g_left_reverse_since_ms = 0, g_right_reverse_since_ms = 0;
-static uint64_t g_left_overspeed_since_ms = 0, g_right_overspeed_since_ms = 0;
-#if CONTROL_MOTOR_SIGN_AUTOCAL
-// 反馈符号自校准（按轮独立）：0=未标定，±1=已标定。
-// 两轮镜像/单侧接反/整体接反都能各自纠正，不要求两轮同号。
-static int g_left_feedback_sign = 0, g_right_feedback_sign = 0;
-static unsigned g_left_sign_votes = 0, g_right_sign_votes = 0;
-static int g_left_sign_dir = 0, g_right_sign_dir = 0;
-#endif
 struct WheelMotionState {
     bool assist_active = true;
-    uint64_t good_since_ms = 0, low_since_ms = 0;
+    bool launch_sample_taken = false;
+    double launch_invalid_raw = 0.0;
+    uint64_t moving_since_ms = 0, stall_since_ms = 0, invalid_since_ms = 0;
+    uint64_t reverse_since_ms = 0, last_reverse_ms = 0, overspeed_since_ms = 0;
+    int pwm_before_cut = 0;
 };
 static WheelMotionState g_left_motion, g_right_motion;
+static int g_left_samples[3]{}, g_right_samples[3]{};
+static unsigned g_feedback_sample = 0;
+static double g_left_raw = 0.0, g_right_raw = 0.0;
 #else
 static std::atomic<int> g_motor_base_pwm{2000}; // 开环基准/直道PWM上限
 #endif
@@ -118,12 +115,15 @@ int Control_FormatMotorStatus(char *out, size_t size)
         "MOTOR_STATUS;closed_loop=%d;encoder=%d;unit=%s;timestamp_ms=%llu;running=%d;road=%s;"
         "base_speed=%d;speed_goal=%.2f;target_speed=%.2f;left_target=%.2f;right_target=%.2f;"
         "left_speed=%d;right_speed=%d;assist_l=%d;assist_r=%d;pwm_l=%d;pwm_r=%d;"
-        "kp=%.3f;ki=%.3f;kd=%.3f;speed_max=%d;fault=%s",
+        "kp=%.3f;ki=%.3f;kd=%.3f;speed_min=%d;speed_max=%d;pwm_max=%d;fault=%s",
         MOTOR_CLOSED_LOOP,ENCODER_ENABLE,MOTOR_CLOSED_LOOP ? "encoder" : "PWM",
         (unsigned long long)s.timestamp_ms,Control_IsRunning(),roads[mode],s.base_speed,
         s.speed_goal,s.target_speed,s.left_target,s.right_target,s.left_speed,s.right_speed,
         s.left_start_assist,s.right_start_assist,
-        s.left_pwm,s.right_pwm,s.motor_kp,s.motor_ki,s.motor_kd,CONTROL_SPEED_MAX,s.motor_fault);
+        s.left_pwm,s.right_pwm,s.motor_kp,s.motor_ki,s.motor_kd,
+        MOTOR_CLOSED_LOOP ? CONTROL_SPEED_MIN : 0,
+        MOTOR_CLOSED_LOOP ? CONTROL_SPEED_MAX : MOTOR_MAX_VALUE,
+        MOTOR_CLOSED_LOOP ? CONTROL_MOTOR_PWM_LIMIT : MOTOR_MAX_VALUE,s.motor_fault);
     return n>=0 && (size_t)n<size ? n : -1;
 }
 
@@ -182,7 +182,16 @@ static void Control_UpdateRoad(uint64_t now_ms)
         return;
     }
     if(!g_straight_pending) {g_straight_pending=true;g_straight_since_ms=now_ms;}
-    if(now_ms-g_straight_since_ms>=CONTROL_PWM_STRAIGHT_CONFIRM_MS) {
+    unsigned confirm_ms=CONTROL_PWM_STRAIGHT_CONFIRM_MS;
+    uint64_t confirm_sample_ms=now_ms;
+#if MOTOR_CLOSED_LOOP && CONTROL_ADAPTIVE_SPEED_ENABLE
+    if(g_motor_base_speed.load()>CONTROL_SPEED_CURVE_MAX) {
+        confirm_ms=CONTROL_SPEED_FAST_STRAIGHT_CONFIRM_MS;
+        confirm_sample_ms=g_control_vision.timestamp_ms;
+    }
+#endif
+    if(confirm_sample_ms>=g_straight_since_ms &&
+       confirm_sample_ms-g_straight_since_ms>=confirm_ms) {
         g_road_mode=CONTROL_ROAD_STRAIGHT;
         g_turn_direction=0;g_first_stage_active=false; // 下一个同向弯也重新经过首阶段
     }
@@ -218,33 +227,46 @@ static void ResetSpeedOutput()
     g_left_target = g_right_target = 0;
     g_left_pwm = g_right_pwm = 0;
     g_last_motor_pwm = 0;
-    g_left_stall_since_ms = g_right_stall_since_ms = 0;
-    g_left_reverse_since_ms = g_right_reverse_since_ms = 0;
-    g_left_overspeed_since_ms = g_right_overspeed_since_ms = 0;
     g_left_motion = WheelMotionState{};
     g_right_motion = WheelMotionState{};
     Pid_Reset(&g_motorL_pid);
     Pid_Reset(&g_motorR_pid);
 }
 
+static bool Control_FastStraight()
+{
+    return CONTROL_ADAPTIVE_SPEED_ENABLE && g_road_mode==CONTROL_ROAD_STRAIGHT &&
+        g_speed_goal>CONTROL_SPEED_CURVE_MAX;
+}
+
 static float Control_AdaptiveBaseSpeed(int base_speed)
 {
     const float base=(float)std::max(0,std::min(CONTROL_SPEED_MAX,base_speed));
-    float ratio=1.0f;
+    g_speed_goal=base;
 #if CONTROL_ADAPTIVE_SPEED_ENABLE
-    ratio=CONTROL_PWM_SHARP_RATIO;
-    if(g_road_mode==CONTROL_ROAD_STRAIGHT) ratio=1.0f;
-    else if(g_road_mode==CONTROL_ROAD_CURVE) ratio=CONTROL_PWM_CURVE_RATIO;
-    else if(g_road_mode==CONTROL_ROAD_SPECIAL) ratio=CONTROL_PWM_SPECIAL_RATIO;
-    // 特殊元素与急弯重叠时仍取更低的档位。
+    const float sharp_goal=std::min(base*CONTROL_PWM_SHARP_RATIO,CONTROL_SPEED_SHARP_MAX);
+    if(g_road_mode==CONTROL_ROAD_CURVE)
+        g_speed_goal=std::min(base*CONTROL_PWM_CURVE_RATIO,CONTROL_SPEED_CURVE_MAX);
+    else if(g_road_mode==CONTROL_ROAD_SPECIAL)
+        g_speed_goal=std::min(base*CONTROL_PWM_SPECIAL_RATIO,CONTROL_SPEED_SPECIAL_MAX);
+    else if(g_road_mode!=CONTROL_ROAD_STRAIGHT)
+        g_speed_goal=sharp_goal;
+    // 急弯和障碍可以叠加在特殊元素上，取最低目标。
     if(g_curve_score>=CONTROL_SHARP_ENTER_SCORE || std::fabs(g_steer_applied)>=100)
-        ratio=std::min(ratio,CONTROL_PWM_SHARP_RATIO);
-    if(g_control_vision.obstacle) ratio=std::min(ratio,OBSTACLE_SPEED_RATIO);
+        g_speed_goal=std::min(g_speed_goal,sharp_goal);
+    if(g_control_vision.obstacle)
+        g_speed_goal=std::min({g_speed_goal,base*OBSTACLE_SPEED_RATIO,CONTROL_SPEED_OBSTACLE_MAX});
 #endif
-    g_speed_goal=base*MotionClamp(ratio,0.0f,1.0f);
-    const float rate=g_speed_goal>g_ramped_speed ? CONTROL_SPEED_ACCEL_PER_SECOND : CONTROL_SPEED_DECEL_PER_SECOND;
+    const bool fast_straight=Control_FastStraight();
+    if(fast_straight && !g_left_motion.assist_active && !g_right_motion.assist_active) {
+        // 两轮都已起转，确认直道后同一拍切到高速目标。
+        g_ramped_speed=g_speed_goal;
+        return g_ramped_speed;
+    }
+    const float target=fast_straight ? CONTROL_SPEED_CURVE_MAX : g_speed_goal;
+    const float rate=target>g_ramped_speed ? CONTROL_SPEED_ACCEL_PER_SECOND : CONTROL_SPEED_DECEL_PER_SECOND;
     if(base<=0) g_ramped_speed=0;
-    else g_ramped_speed=MotionApproach(g_ramped_speed,g_speed_goal,rate*g_motion_dt);
+    else g_ramped_speed=MotionApproach(g_ramped_speed,target,rate*g_motion_dt);
     return g_ramped_speed;
 }
 #endif
@@ -369,12 +391,8 @@ static void Control_UpdateParkingLaunch(uint64_t now_ms)
        g_parking.State() == PARKING_IDLE) {
 #if MOTOR_CLOSED_LOOP
         if(g_motor_fault) {
-            // 故障触发时已经立即停机（保护逻辑不变），这里只解除"锁存"：
-            // 允许停稳后重新发车重试，避免一次接线抖动或编码器方向问题把整场卡死。
-            // 上一次的故障名通过 fault_cleared 事件上报，便于定位。
-            g_parking.Report(now_ms, "fault_cleared", g_motor_fault);
-            g_motor_fault = nullptr;
-            ResetSpeedOutput();
+            g_parking.Report(now_ms, "launch_blocked", g_motor_fault);
+            return;
         }
 #endif
 #if ROUND2_MODEL_ENABLE
@@ -695,17 +713,17 @@ void Control_Init(void)
     Pid_Init(&g_motorR_pid, PID_POSITION);
     g_motor_base_speed=CONTROL_SPEED_DEFAULT;
     g_motor_fault = nullptr;
-    g_left_stall_since_ms = g_right_stall_since_ms = 0;
-    g_left_reverse_since_ms = g_right_reverse_since_ms = 0;
-    g_left_overspeed_since_ms = g_right_overspeed_since_ms = 0;
-#if CONTROL_MOTOR_SIGN_AUTOCAL
-    g_left_feedback_sign = g_right_feedback_sign = 0;
-    g_left_sign_votes = g_right_sign_votes = 0;
-    g_left_sign_dir = g_right_sign_dir = 0;
-#endif
-    g_left_motion = WheelMotionState{};
-    g_right_motion = WheelMotionState{};
-    g_ramped_speed=g_speed_goal=g_applied_speed=g_left_target=g_right_target=0;
+    ResetSpeedOutput();
+    for(int &sample : g_left_samples) sample = 0;
+    for(int &sample : g_right_samples) sample = 0;
+    g_feedback_sample = 0;
+    g_left_raw = g_right_raw = 0.0;
+    printf("[Build] %s %s | closed_loop=%d | encoder_scale L=%+.1f R=%+.1f | "
+           "motor_polarity L=%+d R=%+d | wheel_feedforward=per_wheel | pwm_max=%d\n",
+           __DATE__, __TIME__, (int)MOTOR_CLOSED_LOOP,
+           (double)ENCODER_LEFT_SPEED_SCALE, (double)ENCODER_RIGHT_SPEED_SCALE,
+           (int)MOTOR_CLOSED_LOOP_LEFT_POLARITY, (int)MOTOR_CLOSED_LOOP_RIGHT_POLARITY,
+           CONTROL_MOTOR_PWM_LIMIT);
     g_motorL_pid.kp=g_motorR_pid.kp=CONTROL_MOTOR_KP;
     g_motorL_pid.ki=g_motorR_pid.ki=CONTROL_MOTOR_KI;
     g_motorL_pid.kd=g_motorR_pid.kd=CONTROL_MOTOR_KD;
@@ -748,6 +766,21 @@ static void Control_UpdateKeyLaunch(void)
 }
 #endif
 
+#if MOTOR_CLOSED_LOOP
+static int MedianWheelSpeed(const int (&samples)[3])
+{
+    return std::max(std::min(samples[0], samples[1]),
+                    std::min(std::max(samples[0], samples[1]), samples[2]));
+}
+#endif
+
+#if MOTOR_CLOSED_LOOP || (PARKING_ENABLE && ENCODER_ENABLE && ROUND2_STOP_FEEDBACK_ENABLE)
+static bool InvalidEncoderRaw(double raw)
+{
+    return !std::isfinite(raw) || std::fabs(raw) > ENCODER_MAX_ABS_RAW;
+}
+#endif
+
 /**
  * @brief 5ms 周期控制中断回调函数
  */
@@ -757,7 +790,17 @@ void Control_Update5ms(void)
     // 编码器反馈与速度闭环保持同一5ms周期。
 #if ENCODER_ENABLE
     Encoder_Update();
+#if MOTOR_CLOSED_LOOP
+    g_left_raw = Encoder_GetLeftRaw();
+    g_right_raw = Encoder_GetRightRaw();
+    g_left_samples[g_feedback_sample] = InvalidEncoderRaw(g_left_raw) ? 0 : Encoder_GetLeftSpeed();
+    g_right_samples[g_feedback_sample] = InvalidEncoderRaw(g_right_raw) ? 0 : Encoder_GetRightSpeed();
+    g_feedback_sample = (g_feedback_sample + 1) % 3;
+    g_left_feedback = MedianWheelSpeed(g_left_samples);
+    g_right_feedback = MedianWheelSpeed(g_right_samples);
+#else
     g_left_feedback=Encoder_GetLeftSpeed();g_right_feedback=Encoder_GetRightSpeed();
+#endif
 #endif
 #if MOTOR_CLOSED_LOOP
     {
@@ -795,7 +838,13 @@ void Control_Update5ms(void)
         }
         // 图像线程可能在本周期开始后提交新帧，拷贝完成后重新取时避免误判“未来帧”。
         now_ms = Parking_MonotonicMs();
-        g_parking.SetWheelSpeeds(g_left_feedback,g_right_feedback);
+#if ENCODER_ENABLE && ROUND2_STOP_FEEDBACK_ENABLE
+        const bool feedback_valid = !InvalidEncoderRaw(Encoder_GetLeftRaw()) &&
+                                    !InvalidEncoderRaw(Encoder_GetRightRaw());
+        g_parking.SetWheelSpeeds(g_left_feedback, g_right_feedback, feedback_valid);
+#else
+        g_parking.SetWheelSpeeds(g_left_feedback, g_right_feedback);
+#endif
         g_parking.Update(now_ms, vision);
         if(g_parking.Terminal()) g_running = 0;
     }
@@ -891,8 +940,7 @@ void Control_SetRunState(int running)
         g_running = 0;
     }
     else if(!g_running.load()) {
-        // 最后一次START覆盖尚未被控制线程处理的STOP，避免故障停车后重发被吞掉。
-        g_stop_requested = false;
+        // STOP 在控制周期内优先处理，下一次 START 再发车。
         g_start_requested = true;
     }
 #else
@@ -977,7 +1025,8 @@ void Control_SetMotorBasePwm(int pwm)
 void Control_SetMotorBaseSpeed(int speed)
 {
     #if MOTOR_CLOSED_LOOP
-    g_motor_base_speed = std::max(0,std::min(CONTROL_SPEED_MAX,speed));
+    if(speed == 0 || (speed >= CONTROL_SPEED_MIN && speed <= CONTROL_SPEED_MAX))
+        g_motor_base_speed = speed;
     #endif
 }
 
@@ -1030,7 +1079,7 @@ void Control_SetMotorPid(float kp, float ki, float kd)
 {
     #if MOTOR_CLOSED_LOOP
     if(!std::isfinite(kp) || !std::isfinite(ki) || !std::isfinite(kd) || kp<0 || ki<0 || kd<0 ||
-       kp>CONTROL_MOTOR_GAIN_MAX || ki>CONTROL_MOTOR_GAIN_MAX || kd>CONTROL_MOTOR_GAIN_MAX) return;
+       kp>CONTROL_MOTOR_KP_MAX || ki>CONTROL_MOTOR_KI_MAX || kd>CONTROL_MOTOR_KD_MAX) return;
     std::lock_guard<std::mutex> lock(g_motion_mutex);
     g_requested_motor_kp=kp;g_requested_motor_ki=ki;g_requested_motor_kd=kd;
     ++g_motor_gain_version;
@@ -1171,176 +1220,191 @@ void Control_MotorByPwm(int base_pwm, float servo_output)
 }
 
 #if MOTOR_CLOSED_LOOP
-#if CONTROL_MOTOR_SIGN_AUTOCAL
-/**
- * @brief 单轮反馈符号：有输出、有转速、连续 N 拍同号就认定“正输出对应正反馈”的符号。
- */
-static void Control_UpdateWheelSign(const char *name, int feedback, int pwm,
-                                    int &sign, unsigned &votes, int &dir)
+// 45~50 用 12-01 落地日志中的稳定轮速、PWM 窗口估计。55 以上用于递进试车。
+static constexpr float kFeedforwardSpeed[] = {0, 8, 15, 25, 35, 40, 45, 50, 55, 60, 70};
+struct WheelFeedforward {
+    float start_pwm;
+    float pwm_at_speed[sizeof(kFeedforwardSpeed) / sizeof(kFeedforwardSpeed[0])];
+};
+static constexpr WheelFeedforward kLeftWheel = {
+    1350, {0, 1135, 1180, 1252, 1337, 1380, 1535, 1615, 1665, 1725, 1845}
+};
+static constexpr WheelFeedforward kRightWheel = {
+    1340, {0, 1135, 1180, 1256, 1347, 1392, 1550, 1640, 1705, 1770, 1900}
+};
+static_assert(kLeftWheel.start_pwm <= CONTROL_MOTOR_PWM_LIMIT &&
+              kRightWheel.start_pwm <= CONTROL_MOTOR_PWM_LIMIT, "Launch PWM exceeds motor limit");
+
+static float FeedforwardPwm(float target, const WheelFeedforward &wheel)
 {
-    if(sign != 0) return;
-    if(std::abs(feedback) < CONTROL_MOTOR_SIGN_MIN_SPEED ||
-       std::abs(pwm) < CONTROL_MOTOR_REVERSE_MIN_PWM) {
-        votes = 0;
-        return;
+    for(unsigned i = 1; i < sizeof(kFeedforwardSpeed) / sizeof(kFeedforwardSpeed[0]); ++i) {
+        if(target <= kFeedforwardSpeed[i]) {
+            const float weight = (target - kFeedforwardSpeed[i-1]) /
+                                 (kFeedforwardSpeed[i] - kFeedforwardSpeed[i-1]);
+            return wheel.pwm_at_speed[i-1] +
+                   weight * (wheel.pwm_at_speed[i] - wheel.pwm_at_speed[i-1]);
+        }
     }
-    const int current = feedback > 0 ? 1 : -1;
-    if(current != dir) { dir = current; votes = 0; }
-    if(++votes < CONTROL_MOTOR_SIGN_VOTE_TICKS) return;
-    sign = current;
-    printf("[Motor] %s feedback sign = %+d (raw %+d)\n", name, current, feedback);
-}
-#endif
-
-static bool MotorOverspeed(int measured, float target)
-{
-    const float limit = std::max(target + CONTROL_MOTOR_OVERSPEED_MARGIN,
-                                 target * CONTROL_MOTOR_OVERSPEED_RATIO);
-    return measured > limit;
+    return wheel.pwm_at_speed[sizeof(kFeedforwardSpeed) / sizeof(kFeedforwardSpeed[0]) - 1];
 }
 
-static bool MotorStalled(int feedback, float target, int output, uint64_t now_ms, uint64_t &since_ms)
+static bool HeldFor(bool condition, uint64_t now_ms, unsigned duration_ms, uint64_t &since_ms)
 {
-    const float minimum_speed=std::max(CONTROL_MOTOR_STALL_MIN_SPEED,
-                                       target*CONTROL_MOTOR_STALL_TARGET_RATIO);
-    if((float)feedback >= minimum_speed || output == 0) {
+    if(!condition) {
         since_ms = 0;
         return false;
     }
-    if(since_ms == 0) since_ms = now_ms;
-    return now_ms - since_ms >= CONTROL_MOTOR_STALL_TIMEOUT_MS;
+    if(!since_ms) since_ms = now_ms;
+    return now_ms - since_ms >= duration_ms;
 }
 
-static bool MotorReverseConfirmed(int feedback, int output, uint64_t now_ms, uint64_t &since_ms)
+enum class WheelFault { None, Invalid, Reverse, Overspeed, NoMotion };
+
+static WheelFault CheckFeedback(WheelMotionState &motion, int feedback, double raw,
+                                float target, int previous_pwm, uint64_t now_ms)
 {
-    // 只有明确反向（超过量化噪声）才判故障；±1~2 是编码器量化噪声，不能当反向。
-    if(feedback > -(int)CONTROL_MOTOR_STALL_MIN_SPEED || output < CONTROL_MOTOR_REVERSE_MIN_PWM) {
-        since_ms = 0;
-        return false;
+    const bool invalid_raw = InvalidEncoderRaw(raw);
+    if(!motion.launch_sample_taken) {
+        motion.launch_sample_taken = true;
+        if(invalid_raw && std::isfinite(raw)) motion.launch_invalid_raw = raw;
     }
-    if(since_ms == 0) since_ms = now_ms;
-    return now_ms - since_ms >= CONTROL_MOTOR_REVERSE_CONFIRM_MS;
+    // 停车遗留的异常周期可能要等轮子转动后才能刷新。只允许在限时起转阶段等待刷新。
+    if(raw != motion.launch_invalid_raw || !motion.assist_active) motion.launch_invalid_raw = 0;
+    const bool invalid = invalid_raw && motion.launch_invalid_raw == 0;
+    const bool armed = previous_pwm >= CONTROL_MOTOR_REVERSE_MIN_PWM || !motion.assist_active ||
+                       motion.reverse_since_ms || motion.overspeed_since_ms;
+    const float overspeed_limit = std::max({CONTROL_MOTOR_OVERSPEED_FLOOR,
+        target + CONTROL_MOTOR_OVERSPEED_MARGIN, target * CONTROL_MOTOR_OVERSPEED_RATIO});
+    const bool strong_reverse = armed && feedback <= -CONTROL_MOTOR_REVERSE_MIN_SPEED;
+    const bool new_reverse = strong_reverse && !motion.reverse_since_ms;
+    const bool repeated_reverse = new_reverse && motion.last_reverse_ms &&
+        now_ms - motion.last_reverse_ms < CONTROL_MOTOR_REVERSE_RETRY_MS;
+    if(new_reverse) motion.last_reverse_ms = now_ms;
+    // 撤去动力后反向速度会下降，因此使用较低的阈值保持确认。
+    const bool reverse = strong_reverse ||
+        (motion.reverse_since_ms && feedback <= -CONTROL_MOTOR_STALL_MIN_SPEED);
+    const bool overspeed = armed && feedback > overspeed_limit;
+    const bool hard_overspeed = armed && feedback >= overspeed_limit + CONTROL_MOTOR_OVERSPEED_HARD_MARGIN;
+    if(previous_pwm > 0 && (invalid || reverse || overspeed)) motion.pwm_before_cut = previous_pwm;
+    if(HeldFor(invalid, now_ms, CONTROL_MOTOR_INVALID_CONFIRM_MS, motion.invalid_since_ms))
+        return WheelFault::Invalid;
+    if(repeated_reverse || HeldFor(reverse, now_ms, CONTROL_MOTOR_REVERSE_CONFIRM_MS, motion.reverse_since_ms))
+        return WheelFault::Reverse;
+    if(hard_overspeed ||
+       HeldFor(overspeed, now_ms, CONTROL_MOTOR_OVERSPEED_CONFIRM_MS, motion.overspeed_since_ms))
+        return WheelFault::Overspeed;
+    return WheelFault::None;
 }
 
-static bool MotorOverspeedConfirmed(int feedback, float target, int output, uint64_t now_ms,
-                                    uint64_t &since_ms)
+static const char *WheelFaultName(WheelFault fault, bool is_left)
 {
-    if(output < CONTROL_MOTOR_REVERSE_MIN_PWM || !MotorOverspeed(feedback, target)) {
-        since_ms = 0;
-        return false;
+    switch(fault) {
+    case WheelFault::Invalid: return is_left ? "encoder_invalid_left" : "encoder_invalid_right";
+    case WheelFault::Reverse: return is_left ? "encoder_reverse_left" : "encoder_reverse_right";
+    case WheelFault::Overspeed: return is_left ? "encoder_overspeed_left" : "encoder_overspeed_right";
+    case WheelFault::NoMotion: return is_left ? "encoder_no_motion_left" : "encoder_no_motion_right";
+    default: return nullptr;
     }
-    if(since_ms == 0) since_ms = now_ms;
-    return now_ms - since_ms >= CONTROL_MOTOR_OVERSPEED_CONFIRM_MS;
+}
+
+static bool BelowRunningSpeed(int feedback, float target)
+{
+    return feedback < std::max((float)CONTROL_MOTOR_STALL_MIN_SPEED, target * CONTROL_MOTOR_STALL_TARGET_RATIO);
 }
 
 static int ForwardWheelOutput(PidController &pid, float target, int feedback, int previous_pwm,
-                              WheelMotionState &motion)
+                              WheelMotionState &motion, const WheelFeedforward &wheel,
+                              uint64_t now_ms, bool fast_straight)
 {
-    const float dt = (g_motion_dt > 0.000001f) ? g_motion_dt : 0.005f;
-    pid.dt = dt;
-    const uint64_t now_ms = g_motion_tick_ms;
+    const float dt = g_motion_dt;
+    if(motion.assist_active) {
+        const bool moving = feedback >= CONTROL_MOTOR_START_MIN_SPEED &&
+                            (previous_pwm >= CONTROL_MOTOR_REVERSE_MIN_PWM || motion.moving_since_ms);
+        if(HeldFor(moving, now_ms, CONTROL_MOTOR_START_CONFIRM_MS, motion.moving_since_ms)) {
+            motion.assist_active = false;
+            motion.stall_since_ms = 0;
+        }
+    }
+
+    if(motion.overspeed_since_ms) {
+        // 仅超速侧降功率。积分保持，测速随采样更新，以便退出限制时衔接闭环。
+        pid.actual = (float)feedback;
+        pid.output = std::max(0.0f, previous_pwm - CONTROL_MOTOR_OVERSPEED_PWM_FALL_PER_SECOND * dt);
+        return (int)std::lround(pid.output);
+    }
+
+    const float feedforward = FeedforwardPwm(target, wheel);
+    if(motion.assist_active) {
+        const bool assist = target >= CONTROL_MOTOR_START_MIN_TARGET &&
+                            feedback < CONTROL_MOTOR_START_MIN_SPEED;
+        const float demand = assist ? wheel.start_pwm : std::min(feedforward, wheel.start_pwm);
+        const float limit = previous_pwm + CONTROL_MOTOR_START_PWM_RISE_PER_SECOND * dt;
+        return (int)std::lround(std::min(demand, limit));
+    }
+
     const float actual = (float)feedback;
     const float error = target - actual;
-    const float good_speed = std::max(CONTROL_MOTOR_STALL_MIN_SPEED,
-                                      target * CONTROL_MOTOR_START_CONFIRM_RATIO);
-    const float low_speed = std::max(0.0f, target * CONTROL_MOTOR_START_LOW_RATIO);
-
-    if(motion.assist_active) {
-        // 一旦实际速度达到或超过目标，立刻退出起转补偿，防止超速时继续顶高PWM。
-        if(actual >= target) {
-            motion.assist_active = false;
-            motion.good_since_ms = 0;
-            motion.low_since_ms = 0;
-        } else if(actual >= good_speed) {
-            if(motion.good_since_ms == 0) motion.good_since_ms = now_ms;
-            if(now_ms - motion.good_since_ms >= CONTROL_MOTOR_START_CONFIRM_MS) {
-                motion.assist_active = false;
-                motion.good_since_ms = 0;
-                motion.low_since_ms = 0;
-            }
-        } else {
-            motion.good_since_ms = 0;
-        }
-    } else if(actual <= low_speed) {
-        if(motion.low_since_ms == 0) motion.low_since_ms = now_ms;
-        if(now_ms - motion.low_since_ms >= CONTROL_MOTOR_START_RESTART_MS) {
-            motion.assist_active = true;
-            motion.good_since_ms = 0;
-            motion.low_since_ms = 0;
-        }
-    } else {
-        motion.low_since_ms = 0;
-    }
-
-    const float max_pwm = (pid.output_limit > 0.0f) ?
-        std::min(pid.output_limit, (float)MOTOR_MAX_VALUE) : (float)CONTROL_MOTOR_PWM_LIMIT;
-    const float rise_rate = motion.assist_active ?
-        CONTROL_MOTOR_START_PWM_RISE_PER_SECOND : CONTROL_MOTOR_PWM_RISE_PER_SECOND;
+    const float rise_rate = fast_straight ? CONTROL_MOTOR_FAST_STRAIGHT_PWM_RISE_PER_SECOND :
+                                           CONTROL_MOTOR_PWM_RISE_PER_SECOND;
     const float rise_limit = previous_pwm + rise_rate * dt;
-    const float upper_bound = std::min(max_pwm, rise_limit);
-
-    // 位置式 PID + 条件积分抗饱和：斜坡限幅和起转补偿不再覆写 PID 内部累加器，避免破坏 P 项。
-    const bool first_tick = (pid.target == 0.0f && pid.actual == 0.0f && pid.last_error == 0.0f);
-    const float derivative = first_tick ? 0.0f : (error - pid.last_error) / dt;
-    const float p_term = pid.kp * error;
-    const float d_term = pid.kd * derivative;
-    // 前馈：只要在驱动（target>0）就先抵消PWM死区和静摩擦，否则纯PID的稳态PWM会落在死区以下，
-    // 表现为"有目标速度但轮子不转"。前馈不参与积分限幅，PID只负责速度微调。
-    const float feedforward = (target > 0.0f)
-        ? std::min((float)CONTROL_MOTOR_PWM_LIMIT,
-                   CONTROL_MOTOR_FF_BASE_PWM + CONTROL_MOTOR_FF_PWM_PER_SPEED * target)
-        : 0.0f;
-
-    float candidate_integral = pid.integral;
+    float upper_bound = std::min((float)CONTROL_MOTOR_PWM_LIMIT, rise_limit);
+    const bool slow = BelowRunningSpeed(feedback, target);
+    if(slow && (!fast_straight || feedback < CONTROL_MOTOR_START_MIN_SPEED)) {
+        // 高速目标刚切入时，已确认转动的轮子可以继续加力；失去运动反馈时限住输出。
+        upper_bound = std::min(upper_bound, std::max((float)previous_pwm, wheel.start_pwm));
+    }
+    const float derivative = pid.target > 0 ? (pid.actual - actual) / dt : 0;
+    const float nonintegral = feedforward + pid.kp * error + pid.kd * derivative;
+    float integral = 0;
     if(pid.ki > 1e-6f) {
-        candidate_integral += error * dt;
-        float integral_cap = CONTROL_MOTOR_INTEGRAL_PWM_LIMIT / pid.ki;
-        if(pid.integral_limit > 0.0f) {
-            integral_cap = std::min(integral_cap, pid.integral_limit);
+        const float limit = CONTROL_MOTOR_INTEGRAL_PWM_LIMIT / pid.ki;
+        integral = MotionClamp(pid.integral + error * dt, -limit, limit);
+        const float demand = nonintegral + pid.ki * integral;
+        if(slow ||
+           (demand > upper_bound && error > 0) || (demand < 0 && error < 0)) {
+            integral = pid.integral;
         }
-        candidate_integral = MotionClamp(candidate_integral, -integral_cap, integral_cap);
-    } else {
-        candidate_integral = 0.0f;
     }
 
-    const float raw_demand = feedforward + p_term + pid.ki * candidate_integral + d_term;
-    const bool saturated_high = (raw_demand > upper_bound && error > 0.0f);
-    const bool saturated_low = (raw_demand < 0.0f && error < 0.0f);
-    if(!saturated_high && !saturated_low) {
-        pid.integral = candidate_integral;
-    }
-
-    const float demand = feedforward + p_term + pid.ki * pid.integral + d_term;
-    // 允许立刻减小动力；误差过零时最多滑行，不输出反向PWM。
-    float output = MotionClamp(demand, 0.0f, upper_bound);
-    if(motion.assist_active && actual < good_speed && error > 0.0f) {
-        // 仅在轮子尚未达到起转确认速度且存在正误差时补足温和起转PWM。
-        output = std::max(output, std::min(CONTROL_MOTOR_START_PWM, upper_bound));
-    }
-
+    pid.integral = integral;
+    pid.dt = dt;
     pid.prev_error = pid.last_error;
     pid.last_error = error;
     pid.target = target;
     pid.actual = actual;
     pid.error = error;
-    pid.output = output;
-    return (int)std::lround(output);
+    pid.output = MotionClamp(nonintegral + pid.ki * integral, 0, upper_bound);
+    return (int)std::lround(pid.output);
+}
+
+static bool MotorStalled(WheelMotionState &motion, float target, int feedback, int output,
+                         uint64_t now_ms)
+{
+    const bool below_minimum = motion.assist_active || BelowRunningSpeed(feedback, target);
+    const bool drive_requested = output >= CONTROL_MOTOR_STALL_MIN_PWM ||
+        target >= CONTROL_MOTOR_START_MIN_TARGET || motion.stall_since_ms;
+    return HeldFor(below_minimum && drive_requested, now_ms,
+                   motion.assist_active ? CONTROL_MOTOR_STALL_TIMEOUT_MS : CONTROL_MOTOR_LOST_MOTION_MS,
+                   motion.stall_since_ms);
 }
 
 static void StopForMotorFault(const char *fault, uint64_t now_ms)
 {
-    const int left_pwm = g_left_pwm, right_pwm = g_right_pwm;
+    const int left_pwm = g_left_pwm ? g_left_pwm : g_left_motion.pwm_before_cut;
+    const int right_pwm = g_right_pwm ? g_right_pwm : g_right_motion.pwm_before_cut;
     const float left_target = g_left_target, right_target = g_right_target;
     Motor_Stop();
     ResetSpeedOutput();
     g_motor_fault = fault;
     g_road_mode = CONTROL_ROAD_STOP;
-    Control_SetRunState(0);
+    g_running = 0;
     printf("[Motor] fault=%s base_speed=%d left_target=%.2f right_target=%.2f "
-           "left_speed=%d right_speed=%d last_pwm_l=%d last_pwm_r=%d\n",
+           "left_speed=%d right_speed=%d raw_l=%.3f raw_r=%.3f last_pwm_l=%d last_pwm_r=%d\n",
            fault, g_motor_base_speed.load(), left_target, right_target,
-           g_left_feedback, g_right_feedback, left_pwm, right_pwm);
+           g_left_feedback, g_right_feedback, Encoder_GetLeftRaw(), Encoder_GetRightRaw(),
+           left_pwm, right_pwm);
 #if PARKING_ENABLE
+    g_parking.Cancel(now_ms);
     g_parking.Report(now_ms, "motor_fault", fault);
 #endif
 }
@@ -1359,62 +1423,52 @@ void Control_MotorBySpeed(float target_speed, float servo_output)
         ResetSpeedOutput();
         return;
     }
-#if CONTROL_MOTOR_SIGN_AUTOCAL
-    // 按轮学习反馈符号：单侧接反也能各自纠正，之后所有判断与 PID 都用“前进为正”的反馈。
-    Control_UpdateWheelSign("left", g_left_feedback, g_left_pwm,
-                            g_left_feedback_sign, g_left_sign_votes, g_left_sign_dir);
-    Control_UpdateWheelSign("right", g_right_feedback, g_right_pwm,
-                            g_right_feedback_sign, g_right_sign_votes, g_right_sign_dir);
-    const int feedback_left = g_left_feedback_sign ? g_left_feedback * g_left_feedback_sign : g_left_feedback;
-    const int feedback_right = g_right_feedback_sign ? g_right_feedback * g_right_feedback_sign : g_right_feedback;
-#else
-    const int feedback_left = g_left_feedback;
-    const int feedback_right = g_right_feedback;
-#endif
-    const float diff=MotionClamp(g_motor_diff_k.load()*std::fabs(servo_output)/10000.0f,0.0f,0.30f);
-    // 保留原差速方向；浮点目标避免低速时整数截断使差速完全消失。
-    g_left_target=target_speed*(servo_output<0 ? 1-diff : 1+diff);
-    g_right_target=target_speed*(servo_output<0 ? 1+diff : 1-diff);
-    g_left_target=MotionClamp(g_left_target,0,CONTROL_SPEED_MAX);
-    g_right_target=MotionClamp(g_right_target,0,CONTROL_SPEED_MAX);
+    const float diff = MotionClamp(g_motor_diff_k.load() * std::fabs(servo_output) / 10000.0f, 0, 0.30f);
+    const float left_scale = servo_output < 0 ? 1 - diff : 1 + diff;
+    const float right_scale = servo_output < 0 ? 1 + diff : 1 - diff;
+    g_left_target = MotionClamp(target_speed * left_scale, 0, CONTROL_SPEED_MAX);
+    g_right_target = MotionClamp(target_speed * right_scale, 0, CONTROL_SPEED_MAX);
     const uint64_t now_ms = g_motion_tick_ms;
-    // 超速保护按未渐变的最终轮目标判断；斜坡上升期间不能用很小的瞬时目标误判。
-    const float steady_speed=std::max(g_speed_goal,g_applied_speed);
-    const float left_overspeed_reference=std::max(g_left_target,
-        steady_speed*(servo_output<0 ? 1-diff : 1+diff));
-    const float right_overspeed_reference=std::max(g_right_target,
-        steady_speed*(servo_output<0 ? 1+diff : 1-diff));
-    const char *fault = nullptr;
-    if(MotorReverseConfirmed(feedback_left, g_left_pwm, now_ms, g_left_reverse_since_ms))
-        fault = "encoder_reverse_left";
-    else if(MotorReverseConfirmed(feedback_right, g_right_pwm, now_ms, g_right_reverse_since_ms))
-        fault = "encoder_reverse_right";
-    else if(MotorOverspeedConfirmed(feedback_left, left_overspeed_reference, g_left_pwm, now_ms,
-                                    g_left_overspeed_since_ms))
-        fault = "encoder_overspeed_left";
-    else if(MotorOverspeedConfirmed(feedback_right, right_overspeed_reference, g_right_pwm, now_ms,
-                                     g_right_overspeed_since_ms))
-        fault = "encoder_overspeed_right";
-    if(fault) {
-        StopForMotorFault(fault, now_ms);
+    // 以斜坡结束时的目标判超速。停车减速时取当前与最终轮速目标的较大值。
+    const float goal = std::max(g_speed_goal, target_speed);
+    const WheelFault left_fault = CheckFeedback(g_left_motion, g_left_feedback, g_left_raw,
+        std::min((float)CONTROL_SPEED_MAX, goal * left_scale), g_left_pwm, now_ms);
+    const WheelFault right_fault = CheckFeedback(g_right_motion, g_right_feedback, g_right_raw,
+        std::min((float)CONTROL_SPEED_MAX, goal * right_scale), g_right_pwm, now_ms);
+    if(left_fault != WheelFault::None || right_fault != WheelFault::None) {
+        const bool is_left = left_fault != WheelFault::None;
+        StopForMotorFault(WheelFaultName(is_left ? left_fault : right_fault, is_left), now_ms);
         return;
     }
 
-    const int left_pwm = ForwardWheelOutput(g_motorL_pid, g_left_target, feedback_left, g_left_pwm,
-                                            g_left_motion);
-    const int right_pwm = ForwardWheelOutput(g_motorR_pid, g_right_target, feedback_right, g_right_pwm,
-                                             g_right_motion);
-    const bool left_stalled = MotorStalled(feedback_left, g_left_target, left_pwm, now_ms,
-                                           g_left_stall_since_ms);
-    const bool right_stalled = MotorStalled(feedback_right, g_right_target, right_pwm, now_ms,
-                                            g_right_stall_since_ms);
+    // 反向和无效反馈在确认期间撤去双轮动力。
+    if(g_left_motion.reverse_since_ms || g_right_motion.reverse_since_ms ||
+       g_left_motion.invalid_since_ms || g_right_motion.invalid_since_ms) {
+        g_left_pwm = g_right_pwm = 0;
+        g_last_motor_pwm = 0;
+        g_left_motion.moving_since_ms = g_right_motion.moving_since_ms = 0;
+        Pid_Reset(&g_motorL_pid);
+        Pid_Reset(&g_motorR_pid);
+        Motor_Stop();
+        return;
+    }
+
+    const bool fast_straight = Control_FastStraight() && target_speed > CONTROL_SPEED_CURVE_MAX;
+    const int left_pwm = ForwardWheelOutput(g_motorL_pid, g_left_target, g_left_feedback, g_left_pwm,
+                                            g_left_motion, kLeftWheel, now_ms, fast_straight);
+    const int right_pwm = ForwardWheelOutput(g_motorR_pid, g_right_target, g_right_feedback, g_right_pwm,
+                                             g_right_motion, kRightWheel, now_ms, fast_straight);
+    const bool left_stalled = MotorStalled(g_left_motion, g_left_target, g_left_feedback, left_pwm, now_ms);
+    const bool right_stalled = MotorStalled(g_right_motion, g_right_target, g_right_feedback, right_pwm, now_ms);
     if(left_stalled || right_stalled) {
-        StopForMotorFault(left_stalled ? "encoder_no_motion_left" : "encoder_no_motion_right", now_ms);
+        const double raw = left_stalled ? g_left_raw : g_right_raw;
+        const WheelFault reason = InvalidEncoderRaw(raw) ? WheelFault::Invalid : WheelFault::NoMotion;
+        StopForMotorFault(WheelFaultName(reason, left_stalled), now_ms);
         return;
     }
     g_left_pwm = left_pwm;
     g_right_pwm = right_pwm;
-    g_last_motor_pwm=(g_left_pwm+g_right_pwm)*0.5f;
+    g_last_motor_pwm = (g_left_pwm + g_right_pwm) * 0.5f;
     Motor_SetPwm(MOTOR_CLOSED_LOOP_LEFT_POLARITY * g_left_pwm,
                  MOTOR_CLOSED_LOOP_RIGHT_POLARITY * g_right_pwm);
 #endif
@@ -1476,7 +1530,7 @@ int Control_HandleCommand(const ProtocolCommand *command)
         float kp=0,ki=0,kd=0;
         if(command->param_count!=3 || !Control_ParseNumber(command->params[0],&kp) ||
            !Control_ParseNumber(command->params[1],&ki) || !Control_ParseNumber(command->params[2],&kd) ||
-           kp<0 || ki<0 || kd<0 || kp>CONTROL_MOTOR_GAIN_MAX || ki>CONTROL_MOTOR_GAIN_MAX || kd>CONTROL_MOTOR_GAIN_MAX) {
+           kp<0 || ki<0 || kd<0 || kp>CONTROL_MOTOR_KP_MAX || ki>CONTROL_MOTOR_KI_MAX || kd>CONTROL_MOTOR_KD_MAX) {
             Control_MotorReply(command->type,"rejected","invalid_motor_PID_range");return 1;
         }
         Control_SetMotorPid(kp,ki,kd);
@@ -1490,10 +1544,14 @@ int Control_HandleCommand(const ProtocolCommand *command)
         float base=0;
         const float maximum=MOTOR_CLOSED_LOOP ? CONTROL_SPEED_MAX : MOTOR_MAX_VALUE;
         if(command->param_count!=1 || !Control_ParseNumber(command->params[0],&base) ||
-           base<0 || base>maximum || std::floor(base)!=base) {
+           base<0 || base>maximum || std::floor(base)!=base ||
+           (MOTOR_CLOSED_LOOP && base>0 && base<CONTROL_SPEED_MIN)) {
             char reason[96];
-            snprintf(reason,sizeof(reason),"expected_integer_%s_0_to_%d",MOTOR_CLOSED_LOOP ?
-                "encoder_speed" : "PWM",(int)maximum);
+            if(MOTOR_CLOSED_LOOP)
+                snprintf(reason,sizeof(reason),"expected_integer_encoder_speed_0_or_%d_to_%d",
+                         CONTROL_SPEED_MIN, CONTROL_SPEED_MAX);
+            else
+                snprintf(reason,sizeof(reason),"expected_integer_PWM_0_to_%d",(int)maximum);
             Control_MotorReply(command->type,"rejected",reason);return 1;
         }
 #if MOTOR_CLOSED_LOOP

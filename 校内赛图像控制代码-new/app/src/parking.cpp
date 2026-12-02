@@ -241,13 +241,15 @@ void ParkingController::Update(uint64_t now_ms, const ParkingVision &vision)
         Transition(PARKING_FAULT, now_ms, "vision_timeout"); return;
     }
     ProcessVision(now_ms, vision);
-    const bool stopped=std::abs(left_speed_)<=ROUND2_STOP_SPEED_MAX && std::abs(right_speed_)<=ROUND2_STOP_SPEED_MAX;
+    const bool stopped=wheel_feedback_valid_ && std::abs(left_speed_)<=ROUND2_STOP_SPEED_MAX &&
+        std::abs(right_speed_)<=ROUND2_STOP_SPEED_MAX;
     if(stopped) {if(!stationary_since_ms_) stationary_since_ms_=now_ms;}
     else stationary_since_ms_=0;
     const bool stop_ready=!config_.stop_feedback ||
         (stationary_since_ms_ && now_ms-stationary_since_ms_>=ROUND2_STOP_CONFIRM_MS);
     if(state_==PARKING_RING_HOLD && config_.stop_feedback && !stopped) {
-        Transition(PARKING_FAULT,now_ms,"wheel_moved_during_model");return;
+        Transition(PARKING_FAULT,now_ms,wheel_feedback_valid_ ?
+            "wheel_moved_during_model" : "wheel_feedback_invalid");return;
     }
     if((state_==PARKING_RING_STOPPING || state_==PARKING_FINISH_STOPPING) &&
        now_ms-state_since_ms_>ROUND2_STOP_TIMEOUT_MS && !stop_ready) {

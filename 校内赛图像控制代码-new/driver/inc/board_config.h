@@ -1,4 +1,4 @@
-﻿#ifndef DRIVER_BOARD_CONFIG_H
+#ifndef DRIVER_BOARD_CONFIG_H
 #define DRIVER_BOARD_CONFIG_H
 
 /* camera */
@@ -58,14 +58,15 @@
 #define ENCODER_RIGHT_DIR_GPIO_PIN      61
 #define ENCODER_PPR                     100
 // 保留原速度接口的换算：反馈单位为编码器轴转/秒乘以此倍率，尚非m/s。
-// 实车日志（encoder_logs，2026-11-27）确认：两轮编码器镜像安装，向前走时
-// **raw_l < 0、raw_r > 0**（两路符号必然相反）。故 scale 必须一负一正：
-// 左 −2、右 +2，才能做到“向前 = 两侧 feedback 都为正”。
-// 两个 scale 取同号会让一侧变成正反馈（闭环会直接把那侧顶到 PWM 上限）。
-#define ENCODER_LEFT_SPEED_SCALE        (-2.0)
-#define ENCODER_RIGHT_SPEED_SCALE       (2.0)
-// 上电首拍/寄存器异常时 full 可能给出极小值，raw 会冲到上百（实测 666）。
-// 正常行驶 |raw| 约 20~40，这里限到 60，既保留有效数据又避免闭环被单拍尖峰打崩。
+//
+// 当前车的实测前进方向对应 raw_l > 0、raw_r < 0。更换接线后逐轮核实方向。
+#ifndef ENCODER_LEFT_SPEED_SCALE
+#define ENCODER_LEFT_SPEED_SCALE        (2.0)
+#endif
+#ifndef ENCODER_RIGHT_SPEED_SCALE
+#define ENCODER_RIGHT_SPEED_SCALE       (-2.0)
+#endif
+// 超界读数保留给采集日志，控制反馈拒收。
 #define ENCODER_MAX_ABS_RAW             60.0
 
 /* 编码器采样记录（开环标定 / 闭环校验用）。

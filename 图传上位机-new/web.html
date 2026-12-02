@@ -144,7 +144,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
         <div class="side-col">
             <div class="panel">
                 <h2>发送指令</h2>
-                <textarea id="commandInput" placeholder="每次一条，例如 MOTOR_BASE,10 或 SERVO_PID,3.9,0,1.6"></textarea>
+                <textarea id="commandInput" placeholder="每次一条，例如 MOTOR_BASE,70 或 SERVO_PID,3.9,0,1.6"></textarea>
                 <div class="button-row">
                     <button class="btn-start" id="startBtn" disabled>START 发车</button>
                     <button class="btn-stop" id="stopBtn" disabled>STOP 停车</button>
@@ -166,7 +166,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
                 <div class="info-line"><span>电机保护</span><span id="motorFault">--</span></div>
                 <div class="info-line"><span>电机PID</span><span id="motorPid">--</span></div>
                 <button id="motorQueryBtn">查询电机状态</button>
-                <div class="hint">闭环MOTOR_BASE是编码器速度单位，不能沿用PWM值3000。比赛模式在物理发车前调参；调试模式先STOP再调。默认目标为10，MOTOR_PID,100,20,0为起转初值，再按实测逐步整定。</div>
+                <div class="hint">闭环速度使用编码器单位。默认 MOTOR_BASE,70，可设 20–70，设 0 时停止电机输出。两轮起转且确认直道后直接使用直道目标。比赛模式在物理发车前调参，调试模式先 STOP。速度环默认 PID 为 5,3,0。电机故障处理后，用车上复位键清除故障。</div>
             </div>
 
             <div class="panel">
@@ -314,7 +314,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
                         const i = item.indexOf('='); return [item.slice(0,i), item.slice(i+1)];
                     }));
                     const roads = { ACQUIRE:'识别不足', STRAIGHT:'直道', CURVE:'普通弯', SHARP:'急弯', SPECIAL:'特殊元素', STOP:'停止' };
-                    document.getElementById('motorMode').textContent = s.closed_loop === '1' ? '编码器速度闭环 · 原始单位' : 'PWM开环';
+                    document.getElementById('motorMode').textContent = s.closed_loop === '1' ? '编码器速度闭环' : 'PWM开环';
                     document.getElementById('motorBase').textContent = `${roads[s.road] || s.road} / ${s.base_speed}`;
                     document.getElementById('motorTargets').textContent = `${s.left_target} / ${s.right_target}`;
                     document.getElementById('motorFeedback').textContent = `${s.left_speed} / ${s.right_speed}`;
@@ -322,6 +322,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
                     const faults = {
                         none:'未触发', encoder_reverse_left:'左轮反馈反向', encoder_reverse_right:'右轮反馈反向',
                         encoder_overspeed_left:'左轮反馈超速', encoder_overspeed_right:'右轮反馈超速',
+                        encoder_invalid_left:'左轮编码器读数异常', encoder_invalid_right:'右轮编码器读数异常',
                         encoder_no_motion_left:'左轮有输出但无速度', encoder_no_motion_right:'右轮有输出但无速度',
                     };
                     document.getElementById('motorFault').textContent = faults[s.fault] || s.fault || '--';

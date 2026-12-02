@@ -1,24 +1,43 @@
 #include "encoder_driver.h"
 
+#include <chrono>
 #include <cmath>
 
 #include "board_config.h"
 #include "encoder.h"
 
+using EncoderClock = std::chrono::steady_clock;
+
+struct EncoderFeedback {
+    double raw = 0.0;
+    double last_magnitude = 0.0;
+    EncoderClock::time_point last_period_change{};
+    int speed = 0;
+};
+
+static constexpr auto ENCODER_PERIOD_TIMEOUT = std::chrono::milliseconds(350);
 static Encoder g_encoder_left;
 static Encoder g_encoder_right;
-static int g_left_speed = 0;
-static int g_right_speed = 0;
-static double g_left_raw = 0.0;
-static double g_right_raw = 0.0;
+static EncoderFeedback g_left_feedback;
+static EncoderFeedback g_right_feedback;
 static bool g_encoder_ready = false;
 
-/* 单拍异常值（上电首拍 full 极小）会放大成上百的速度，限幅到物理合理范围。 */
-static double clamp_raw(double raw)
+static void UpdateFeedback(Encoder &encoder, EncoderFeedback &feedback,
+                           double scale, EncoderClock::time_point now)
 {
-    if (raw > ENCODER_MAX_ABS_RAW) return ENCODER_MAX_ABS_RAW;
-    if (raw < -ENCODER_MAX_ABS_RAW) return -ENCODER_MAX_ABS_RAW;
-    return raw;
+    feedback.raw = Encoder_UpdatePulse(&encoder);
+    feedback.speed = 0;
+    const double magnitude = std::abs(feedback.raw);
+    if (!(magnitude > 0.0 && magnitude <= ENCODER_MAX_ABS_RAW)) return;
+
+    // 完整周期寄存器可能保留上一次捕获值。方向 GPIO 单独变化不能刷新周期。
+    if (magnitude != feedback.last_magnitude) {
+        feedback.last_magnitude = magnitude;
+        feedback.last_period_change = now;
+    }
+    if (now - feedback.last_period_change >= ENCODER_PERIOD_TIMEOUT) return;
+
+    feedback.speed = static_cast<int>(std::lround(feedback.raw * scale));
 }
 
 /**
@@ -29,7 +48,8 @@ static double clamp_raw(double raw)
 int Encoder_DriverInit(void)
 {
     g_encoder_ready = false;
-    g_left_speed = g_right_speed = 0;
+    g_left_feedback = {};
+    g_right_feedback = {};
     if (Encoder_Init(&g_encoder_left, ENCODER_LEFT_PWM_PIN,
                      ENCODER_LEFT_DIR_GPIO_PIN) != 0) {
         return -1;
@@ -39,8 +59,6 @@ int Encoder_DriverInit(void)
         Encoder_Close(&g_encoder_left);
         return -1;
     }
-    g_left_speed = 0;
-    g_right_speed = 0;
     g_encoder_ready = true;
     return 0;
 }
@@ -52,11 +70,9 @@ int Encoder_DriverInit(void)
 void Encoder_Update(void)
 {
     if (!g_encoder_ready) return;
-    g_left_raw = clamp_raw(Encoder_UpdatePulse(&g_encoder_left));
-    g_right_raw = clamp_raw(Encoder_UpdatePulse(&g_encoder_right));
-    // 四舍五入而不是向零截断，减少低速时反馈长期显示为0并误触发堵转保护。
-    g_left_speed = (int)std::lround(g_left_raw * ENCODER_LEFT_SPEED_SCALE);
-    g_right_speed = (int)std::lround(g_right_raw * ENCODER_RIGHT_SPEED_SCALE);
+    const auto now = EncoderClock::now();
+    UpdateFeedback(g_encoder_left, g_left_feedback, ENCODER_LEFT_SPEED_SCALE, now);
+    UpdateFeedback(g_encoder_right, g_right_feedback, ENCODER_RIGHT_SPEED_SCALE, now);
 }
 
 /**
@@ -65,7 +81,7 @@ void Encoder_Update(void)
  */
 int Encoder_GetLeftSpeed(void)
 {
-    return g_left_speed;
+    return g_left_feedback.speed;
 }
 
 /**
@@ -74,7 +90,7 @@ int Encoder_GetLeftSpeed(void)
  */
 int Encoder_GetRightSpeed(void)
 {
-    return g_right_speed;
+    return g_right_feedback.speed;
 }
 
 /**
@@ -83,7 +99,7 @@ int Encoder_GetRightSpeed(void)
  */
 double Encoder_GetLeftRaw(void)
 {
-    return g_left_raw;
+    return g_left_feedback.raw;
 }
 
 /**
@@ -92,5 +108,5 @@ double Encoder_GetLeftRaw(void)
  */
 double Encoder_GetRightRaw(void)
 {
-    return g_right_raw;
+    return g_right_feedback.raw;
 }
